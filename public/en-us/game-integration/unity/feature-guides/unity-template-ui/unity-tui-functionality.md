@@ -12,6 +12,7 @@ custom_edit_url: https://github.com/modio/modio-unity-internal/tree/main/docs/pu
 This guide covers:
 
 * [UGC Browser](#ugc-browser)
+* [Featured content](#featured-content)
 * [UGC Tile](#ugc-tile)
 * [Filter panel](#filter-panel)
 * [UGC View](#ugc-view)
@@ -44,6 +45,40 @@ The browser’s footer has the **Storage Tracker** widget to show the total size
 
 ![operation tracker](img/feature_modbrowser_3.png)
 \
+&nbsp;
+
+## Featured content
+Featured Content lets your game team promote and curate UGC in the UGC Browser. Each Featured Content item appears as a carousel in the Dynamic Carousels view, which replaces the main results grid, so you can highlight selected UGC without a game update. Featured Content is configured for your game on mod.io in the general settings, so you don't need to change code to add or update items.
+
+Featured Content will be displayed when a `SearchSettings` object has a Search Type of "Dynamic Carousels". This is preconfigured on the `SearchSettings_WithCarousels` prefab.
+
+Each item controls:
+- **Name**: the featured content title, with localization support.
+- **Total**: the number of UGC shown in the featured content.
+- **Size**: the featured content's visual style, as shown in the table below.
+- **Enabled**: disabled items are not shown.
+
+| Size     | Carousel style  | Ratio | Relative Width |
+|----------|-----------------|--------|----------------|
+| `small`  | Default         | ~1:1   | 1              |
+| `medium` | Featured        | ~16:9  | 2              |
+| `large`  | FeaturedLarge   | ~16:9  | 3              |
+
+![default](img/featured_content_default.png)
+
+![featured](img/featured_content_feature.png)
+
+![featured large](img/featured_content_large.png)
+
+
+The tiles are created from prefabs. The ratios and sizes shown are based on the default prefabs for each size.
+
+Each item can also filter the UGC it shows by tags, sort order, revenue type and mature content setting. Unrecognized filters are logged as warnings in the Unity console.
+
+:::note
+Featured Content is only shown while the browser is in its default state. When a user searches by phrase or applies tags, the carousel row is hidden.
+:::
+
 &nbsp;
 
 ## UGC Tile
