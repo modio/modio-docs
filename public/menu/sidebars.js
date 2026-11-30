@@ -88,7 +88,6 @@ const sidebars = {
             'game-integration/unreal/getting-started/ue-subscribing',
             'game-integration/unreal/getting-started/ue-adding-ugc',
             'game-integration/unreal/getting-started/ue-ugc-best-practices',
-            'game-integration/unreal/getting-started/ue-multiplayer-servers',
           ],
         },
         {
@@ -389,8 +388,16 @@ const sidebars = {
       label: 'Cloud Cooking',
       items: [
         'features/cloud-cooking/cloud-cooking-overview',
-        'features/cloud-cooking/cloud-cooking-configuration',
+        {
+          type: 'category',
+          label: 'Configuration',
+          items: [
+            'features/cloud-cooking/configuration/cloud-cooking-configuration',
+            'features/cloud-cooking/configuration/cloud-cooking-configuration-integration',
+          ],
+        },
         'features/cloud-cooking/cloud-cooking-autosdk',
+        'features/cloud-cooking/cloud-cooking-governance',
       ],
     },
     {

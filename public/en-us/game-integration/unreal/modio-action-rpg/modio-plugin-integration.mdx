@@ -58,6 +58,42 @@ The browser can be accessed from the main menu, under **Mod Example**.
 
 ![Custom Mod Browser](img/mod_browser_custom.png)
 
+### Session Browser
+
+ARPG also uses the Template UI **Session Browser** to demonstrate how UGC can be shared between players in an online session. Players can browse sessions, inspect the UGC installed on a session, temporarily install any missing UGC, and then join.
+
+The Session Browser can be accessed from its own button on the main menu, **Session Browser**.
+
+#### How it is implemented
+
+The Template UI talks to sessions through the `IModioUISessionManagementProvider` interface. The Component UI plugin ships a default implementation, `UModioUIDefaultSessionManagementProvider`, which uses Unreal's Online Subsystem session interface to find, create, join, start, end and destroy sessions.
+
+ARPG extends the default provider with **UActionRPGSessionManagementProvider**, which adds the ability to generate fake sessions for testing (see below). The provider is created and registered with `UModioUISubsystem::SetSessionManagementProvider` inside **ActionRPGModioSubsystem**, alongside the registration of the online portal interface.
+
+**UActionRPGOnlineModManagementSubsystem** exposes Blueprint-callable wrappers (`FindSessions`, `CreateSession`, `JoinSession`, etc.) that forward to whichever provider is registered, as well as ARPG-specific helpers for syncing a session's UGC to the client as a [Temporary Mod Set](https://docs.mod.io/unreal/getting-started/temporary-mods).
+
+#### Testing the Session Browser
+
+There are two ways to test the Session Browser in ARPG.
+
+**Real sessions via Steam**
+
+ARPG uses the Steam Online Subsystem by default to advertise and discover sessions. To create and find real sessions:
+- Run a packaged (non-editor) build of ARPG. The Steam integration is disabled in the editor and when launching with `-nosteam`.
+- The Steam client must be running and logged in.
+- The Steam account must own the Steam app configured in `Config/DefaultEngine.ini` (`SteamDevAppId` under `[OnlineSubsystemSteam]`). If you do not have access to the mod.io app, set `SteamDevAppId` to your own Steam App ID, or to `480` (Spacewar, Valve's public test app).
+- To join a session you need a second client running on a separate machine with a different Steam account.
+
+**Fake sessions (no Steam required)**
+
+If you want to test the Session Browser UI and UGC installation flow without Steam, ARPG can populate the browser with generated sessions that reference real UGC on the ARPG game profile. Enable this using either:
+- The console command `modio.FakeSessions 1`, then refresh the Session Browser.
+- The launch argument `-AddFakeSessions`.
+
+:::note
+Fake sessions are for UI testing only. You can browse them, view their UGC and install it temporarily, but you cannot join them.
+:::
+
 ## ModioUGC Plugin
 
 The ModioUGC Plugin is a plugin that provides functionality to create, manage, and load user-generated content (UGC) in Unreal Engine projects. It allows developers to create downloadable content (DLC) plugins that can be shared and loaded at runtime, enabling mod support in games.

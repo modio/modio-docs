@@ -1,0 +1,33 @@
+---
+id: placements-config-object
+title: "Placements Config Object"
+description: "Placements configuration object."
+sidebar_label: "Placements Config Object"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"id":1,"name":"Homepage placements","start_at":1735689600,"end_at":1735776000,"type":"web","is_standard":true,"date_added":1735689600,"date_updated":1735776000,"placements":[{"id":1,"config_type":"web","config_id":1,"name":"Homepage Placement","name_localized":"Homepage Placement","name_localization":{"en-US":"Homepage Placement","fr-FR":"Placement de la page d'accueil"},"display_position":1,"total":3,"filters":{"timespan":"today"},"enabled":true,"size":"small","type":"filter","date_added":1735689600,"date_updated":1735689600}]}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Placements Config Object"}
+>
+</Heading>
+
+
+
+Placements configuration object.
+
+<Schema
+  schema={{"title":"Placements Config Object","description":"Placements configuration object.","required":["id","name","start_at","end_at","type","is_standard","date_added","date_updated","placements"],"properties":{"id":{"type":"integer","format":"int32","example":1},"name":{"type":"string","example":"Homepage placements"},"start_at":{"type":"integer","example":1735689600},"end_at":{"type":"integer","example":1735776000},"type":{"type":"string","enum":["web","in-game"],"title":"Placement_Type_Enum"},"is_standard":{"type":"boolean","example":true},"date_added":{"type":"integer","example":1735689600},"date_updated":{"type":"integer","example":1735776000},"placements":{"type":"array","items":{"title":"Placement Object","description":"Placement object.","required":["id","config_type","config_id","name","name_localization","display_position","total","filters","size","enabled","timespan","date_added","date_updated"],"properties":{"id":{"type":"integer","example":1},"config_type":{"type":"string","enum":["web","in-game"],"title":"Placement_Type_Enum"},"config_id":{"type":"integer","example":1},"name":{"type":"string","example":"Homepage Placement"},"name_localized":{"type":"string","example":"Homepage Placement"},"name_localization":{"type":"object","example":{"en-US":"Homepage Placement","fr-FR":"Placement de la page d'accueil"},"additionalProperties":{"type":"string"}},"display_position":{"type":"integer","minimum":1,"example":1},"total":{"type":"integer","minimum":1,"example":3},"filters":{"type":"object","example":{"timespan":"today"},"additionalProperties":{"type":"string"}},"enabled":{"type":"boolean","example":true},"size":{"type":"string","enum":["small","medium","large"],"title":"Placement_Size_Enum"},"type":{"type":"string","example":"filter"},"date_added":{"type":"integer","format":"int32","example":1735689600},"date_updated":{"type":"integer","format":"int32","example":1735689600}},"type":"object"}}},"type":"object"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

@@ -61,5 +61,5 @@ visible-st=1
 
 ### Important Note When Filtering
 
-Due to the requirement of certain `status` & `visible` values only being available to administrators. We have restricted the amount of <Link to="/restapi/filtering/">filters</Link> available for _non-game admins_ and thus for both of these fields _only_ direct matches __=__ and __-in__ are permitted. Attempting to use game team member filters without the required permissions will result in a `403 Forbidden` <Link to="/restapi/errors#error-object">error response</Link>.
+Due to the requirement of certain `status` & `visible` values only being available to administrators. We have restricted the amount of <Link to="/restapi/filtering/">filters</Link> available for _non-game admins_ and thus for both of these fields _only_ direct matches __=__ and __-in__ are permitted. If a request attempts to use game team member filters without the required permissions, the system will strip them from the request and proceed as if they had never been there.
 

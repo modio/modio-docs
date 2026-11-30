@@ -1,0 +1,71 @@
+---
+id: get-cloud-cooking-cook-logs
+title: "Download Cloud Cooking Cook Logs"
+description: "Download the logs for a cook job for a given platform."
+sidebar_label: "Download Cloud Cooking Cook Logs"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVm1v2zYQ/isH7ksLSHbbj/qWpV2RvQBFl6AdAsOhybPFReIxJGXHM/Tfh6NebCdO16YYNn8RLOrunufuuTvuRJSrIIprcV5Ro+Gc6NbYlZhlQmNQ3rhoyIpCvKWNrUhqiCVCRasAS/IgQRHdwp+06P+uzBotuErGJfl6IjJBDr1kJxdaFGKFca440lx1kdJzzg5FJpz0ssaInhHthJU1so2sMTdaZMIwEidjKR7Cey9rhIu3IhMe7xrjUYsi+gYzEVSJtRTFTsStY3fGRlyhF20m8F7WrkJRvG6zMdzn/DfShvIPPYkhbolSo38U+fqyRAgOlVkaNTKHSBClX2GczF5MPYYonZkOp+GH7szYVS7z4e1L+Nhjh8ZWGELK9c1wfAN3DfotjEkCEyA0zlUG9eSI+VJW4RT1ED0Xtz1g6x6wTDH+VZKX8hYDOI8KNVqFQGv0HdWHqb+BLumwKdHCgmIJ0uP3k2bN/ZOirqy5axCMBlomdIPSJ18jsjHojD8OjmzAwOdvXr3ix3Gsy8F93weKbEQb+UPJVFVqoCmpiDEP0aOs+eypqJng5MkoCrEwVvqtaPmXiYCq8SZuU3eRbGL5hlt/401EMeMEnTWxJG/+kh2y6xkTuM8V2dDUzOAI0H2+2WxyDpY3vkKrSCNn9T53nnSjHhkcMeD+i2iDIdv1+y1uRXEYLRNrWTX4VVEZ/eBgjH7awREKJlhjLKkfT2kMxVIUYsqDJ0x3/fxpp1yiMN316mmnfbWGrP7O5eiqLJ2ZJzBjaaQzvyA3Vi/B4YujtmuzsSqjYf8iE8uKNsm5qZmK6eRxWK8rX/GcitGFYjqtSU8MMUhjGaUi14HzKJnrR5QayFbbDCyBx0CNVxhASQsLhJq0WfZN1gmkEOfSgtQ6A9QmAnnQWGHEvfFEdEJ7IKORDGN71Gk/ovTo4ZJukYEu0t+fBgX//Omd6BuMPXSn3M3C2CUl3ybyDBcdYTj7cPEoxCesFNWYBlaJQMulUUZWsDeZwB/UwMZUFSyN1YBr9NtYGruCLTVgETXIBTURFFmLiscabEwsBx9rI5NvtNqRsTHAAivacPrW6EOH4zWX2FGItUxp6cUwLtejJZye8GsnsiM+u/2EeP5i7ksS8T7yzDaWsTUsoV3fAddp9XL0Yr+DUxPwq/0QTX0wy0RJIbLVbreQAa981bb8utM2N7g2QS6qg2H9JKv/78I5mbZu8Bzs0mHspPGylt4w72/MwYvhOvAS9tebk+GHGWO3h6EHWEPteEI+K/oXV+EzAA3KaWdtNlyr/jt5fN+l6wtyOHGR3Mti3FZnSqGL37yp3r+7FFka/6d2xbjbd6dLwSsAuqk+oE37IeE6afHEVulsORovnyetx5U1atJLG+fp23bWtu3fxp9YoA==
+sidebar_class_name: "get api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Download Cloud Cooking Cook Logs"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/games/{game-id}/cooks/{cook-id}/logs"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Download the logs for a cook job for a given platform.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"X-Modio-Platform","in":"header","description":"[The specific platform to target.](/restapi/platforms#targeting-a-platform) Required unless the `platform` query parameter is supplied.","required":false,"schema":{"type":"string"}},{"name":"platform","in":"query","description":"[The specific platform to target.](/restapi/platforms#targeting-a-platform) Takes precedence over the `X-Modio-Platform` header when both are supplied.","required":false,"schema":{"type":"string"}},{"name":"cook-id","in":"path","description":"Unique id of the cook job.","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"The cook logs","content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

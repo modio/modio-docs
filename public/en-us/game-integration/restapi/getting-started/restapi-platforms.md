@@ -78,10 +78,48 @@ GOG | `gog`
 Google | `google`
 itch.io | `itchio`
 Nintendo | `nintendo`
-PlayStation | `psn`
+PlayStation | `ps`
 SSO | `sso`
 Steam | `steam`
 XBOX Live | `xboxlive`
 
 These are the only supported values and are case-insensitive, anything else will be ignored. Have we missed a portal you are using? [Get in touch!](mailto:developers@mod.io?subject=Portal%20Support)
 
+## PlayStation marketplace isolation
+
+By default, purchases and wallets on PlayStation are kept separate from other platforms. A game's team leader can change this with **Enable shared purchases (cross-commerce) on PlayStation platforms** in [Monetization settings](/monetization/onboarding#shared-purchases-on-playstation).
+
+:::warning
+Read [Shared purchases on PlayStation](/monetization/onboarding#shared-purchases-on-playstation) before changing this setting. Enabling shared purchases carries additional requirements, and the setting can no longer be changed once a live purchase has been made on a PlayStation platform.
+:::
+
+For PlayStation marketplace traffic, send `X-Modio-Portal: ps` and the matching [`X-Modio-Platform`](#targeting-a-platform) (`ps4` or `ps5`) on wallet, checkout, purchase, subscription, rating and PlayStation IAP requests. Requests without the PlayStation portal use the wallet and purchases for all other platforms.
+
+### `isolation_options` on the Game object
+
+Returned on the [Game object](/restapi/docs/schemas/game-object). Integer bitmask. See [BITWISE fields](/restapi/filtering#-bitwise-and-bitwise-and).
+
+Value | Meaning
+---------- | ----------
+0 | Shared purchases enabled
+1 | PlayStation purchases kept separate (default)
+
+### `wallet_gateways` on purchases
+
+Integer bitmask showing which platforms a purchase grants access on. See [BITWISE fields](/restapi/filtering#-bitwise-and-bitwise-and).
+
+Platform | Value
+---------- | ----------
+Steam | 1
+Epic Games Store | 2
+Apple | 4
+Google | 8
+XBOX Live | 16
+PlayStation | 32
+Nintendo | 64
+*All except PlayStation* | 95
+*Shared purchases enabled* | 0
+
+### Server-to-server intents
+
+Set `portal` to `ps` for PlayStation, matching `X-Modio-Portal`.

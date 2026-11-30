@@ -34,7 +34,7 @@ Your dashboard provides you a snapshot into the latest activity within your mark
 
 - **Marketplace** - You will be able to adjust the settings you configured as part of your onboarding here. These are the same controls and options you enabled in [Monetization settings](/monetization/onboarding#monetization-settings). This is where you manage your SKUs, content pricing and revenue share.
 - **Partner Program** - Direct access to the configuration of [Partner Program](/monetization/partner) settings can also be found here.
-- **In-App Purchases** - To enable cross-platform functionality for Marketplace purchases, it's essential to configure your available platforms. Enter your API keys and pertinent details for these platforms in this section.
+- **In-App Purchases** - To enable cross-platform functionality for Marketplace purchases, it's essential to configure your available platforms. Enter your API keys and pertinent details for these platforms in this section. PlayStation purchases are kept separate from other platforms by default. See [Shared purchases on PlayStation](/monetization/onboarding#shared-purchases-on-playstation).
 
 ## Transactions
 

@@ -8,10 +8,6 @@ slug: /multiplayer/dedicated-servers
 
 If your game is oriented towards online play, mod.io ensures players can join and play on a wide range of modded (and unmodded) servers and games without the need for any setup beyond being authenticated.
 
-:::note[Feature Coming Soon]
-We are curently building out the Dedicated Servers feature. Reach out to developers@mod.io to learn more, or watch this space!
-:::
-
 ## Streamlining server types
 
 When using UGC, there are generally two forms of online multiplayer: dedicated servers, and P2P sessions, each with their own unique requirements and considerations. 

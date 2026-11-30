@@ -224,7 +224,7 @@ You now have a mapping of SKU ID to Price that you can use for display and purch
 
 Inside of your UI, for each mod that you want to make available for purchase, you must display the localized price for the SKU that the mod is mapped to. When you are filtering for paid mods, any monetized mods will have a `SkuMappings` property which contains a list of all platform SKU Mappings.
 
-To display the appropriate price, simply find the SKU Mapping for the current Portal that you are going to request the purchase on (ie Steam, PlayStation®, XBoxLive) and look up that SKU ID from your Platform SKUs from the previous step.
+To display the appropriate price, simply find the SKU Mapping for the current Portal that you are going to request the purchase on (ie Steam, PlayStationÂ®, XBoxLive) and look up that SKU ID from your Platform SKUs from the previous step.
 
 #### Purchasing UGC with entitlements
 
@@ -250,6 +250,36 @@ Game->>SDK:PurchaseModWithEntitlementAsync
 SDK->>Game: purchase success/fail
 
 ```
+
+#### Naming platform store products (SKUs)
+
+When a player buys UGC with real currency on a native platform store, the platform processes the purchase of a **platform SKU**. The SKU entitlement is then consumed in exchange for the UGC. Because of this, the platform store shows the **SKU name, not the UGC name** in:
+
+* Purchase confirmation emails sent by the platform
+* Transaction history on the console and on the player's platform account
+* Platform receipts
+
+:::important
+You are responsible for naming SKUs. Players will see SKU names in purchase confirmation emails and transaction history, so pick names that clearly describe what was bought.
+:::
+
+We recommend voucher-style names that state the price tier, for example:
+
+* `$4.99 UGC Voucher`
+* `$9.99 UGC Voucher`
+
+Avoid names that only show a virtual currency amount (for example, `500 Tokens`). Players may not connect that amount to the UGC they bought.
+
+On Steam, the name shown is the `name` of the item definition in your Steam Inventory Service item schema.
+
+#### Making redemption clear at checkout
+
+If the player doesn't already have a matching SKU entitlement (as reported by `GetAvailableUserEntitlementsAsync`), make it clear in your purchase UI, before you open the platform store, that buying the item redeems a voucher. For example:
+
+> By purchasing, you are redeeming a **$4.99 UGC Voucher** for access to the following content: **UGC Name**
+
+This makes the in-game purchase match what the player later sees in emails and transaction history.
+
 
 ### Getting a User Delegation Token
 

@@ -87,11 +87,16 @@ As an example, the following configuration would allow content creators to uploa
 
 ![An example Platform Approvals configuration: Windows accepts direct uploads, while PS4 and PS5 are locked to Cloud Cooking.](img/configure-platforms.png)
 
+
+## Updating your build
+
+To update your build, follow the previous steps to upload the new build to Azure Storage. After the upload is complete, click **Resync Build** under **Cloud Cooking** > **General Settings** > **Build Settings**.
+
 ### Source file upload
 
 Once you have enabled Cloud Cooking and locked the target platforms, content creators will be able to add files targeting those platforms in their mod's File Management page through the standard File Upload flow.
 
-![The standard File Upload flow on a mod's File Management page.](img/file-upload.png)
+![The standard File Upload flow on a mod for their File Management page.](img/file-upload.png)
 
 When uploading files, creators will now be given a **With Cloud Cooking** option. In this mode, all Locked platforms (the platforms intended to be targets for Cloud Cooking) are made available for selection. Any details filled in by the creator are copied to the output platform mod file as part of the Cloud Cooking process.
 
@@ -107,94 +112,24 @@ Once a file has been queued for Cloud Cooking, content creators can view the sta
 
 ![The Cloud Cooking status view, showing the progress and outcome of each queued cook job.](img/cloud-cooking-status.png)
 
-## CI integration
+### Cloud Cooking Logs
 
-If you're looking to integrate the steps above into a programattic workflow, such as a CI/CD pipeline where you generate new tooling and builds to upload to the Azure Storage instance for your game, you can follow these steps.
+Within Cloud Cooking, there are two core locations which provide log output for debugging, these are; the `logs/` folder for information on individual cook jobs, and the `infralogs/` folder for information on the cloud cooking infrastructure. Both of these can be found within the `clientbuild` directory within the supplied storage account. 
 
-### Step 1
+:::note
+The individual cook job `logs` are also provided to the mod creator via the Web UI, however direct access to the directory is not provided for creators.
+:::
 
-Obtain a [Service Token](/authentication/s2s#obtaining-a-service-token) with the `update` scope.
+![The Cloud Cooking storage account, holding both the cook job logs as well as infrastructure logs.](img/cc-logs-main.png)
 
-```bash
-curl -L -g -X POST 'https://g-{your-game-id}.modapi.io/v1/oauth/token' \
--H 'Accept: application/json' \
--H 'Content-Type: application/x-www-form-urlencoded' \
--d 'client_id=<client_id_goes_here>' \
--d 'client_secret=<client_secret_goes_here>' \
--d 'grant_type=client_credentials' \
--d 'scope=update'
-```
+#### Infrastructure Log Visibility
 
-### Step 2
+The `infralogs/` folder within the storage container holds the build/diagnostic logs from mod.io's underlying VM image creation process. When mod.io builds or rebuilds the Windows VM image used to run cooks (e.g. after an engine/tooling update), the resulting log is copied here as `buildlog.log` (or `buildlog-{version}.log` for a specific image version). These can be useful for diagnosing why a new image failed to bake or why a cook environment behaves differently after an update.
 
-[Generate an Azure SAS token](/restapi/docs/generate-cloud-cooking-sas-token) to upload your build tool to the dedicated Azure Storage for your games cloud cooking infrastructure.
-Use the token generated from the proceeding step in the `Authorization` header.
+![The Cloud Cooking storage account which holds the infrastructure logs for cook deployments.](img/cc-infralogs.png)
 
-```bash
-curl -L -g -X POST 'https://g-{your-game-id}.modapi.io/v1/games/:game-id/cloud-cooking/sas-token' \
--H 'Accept: application/json' \
--H 'Content-Type: application/x-www-form-urlencoded' \
--H 'Authorization: Bearer <token>' \
--d 'valid_for_days=7' # must be between 1 and 365
-```
+#### Creator Log Visibility
 
-### Step 3
+The `logs/` folder within the storage container holds the individual cook job logs for Cloud Cooking. This is the complete output of the cook process separated by the target engine for the build and includes; engine output, platform tooling, timing, errors, and any creator facing log channels created by your studio. These are only accessible to your studio and mod creators never see these directly, however creators can view them via the Web UI.
 
-Upload your build to Azure Storage using the token generated above, following the instructions and guidelines in [Cloud Cooking Setup Guides](/cloud-cooking#supported-enginessetup-guides)
-to ensure your build provides everything required to cook a mod file.
-
-### Step 4
-
-Call the [Cloud Cooking Finalization Endpoint](/restapi/docs/finalize-cloud-cooking).
-This endpoint should be called each time you upload new builds in order for the cook agents to reflect your changes.
-This is an asynchronous operation which can take 2 hours+ (depending on engine and provisioning scripts) to create a new virtual machine image.
-It will transition your games `cloud_cooking_status` to finalizing.
-
-```bash
-curl -L -g -X POST 'https://g-{your-game-id}.modapi.io/v1/games/:game-id/cloud-cooking/finalization' \
--H 'Authorization: Bearer <token>'
-```
-
-### Step 5
-
-Configure a webhook to be notified of the success or failure of the finalize operation.
-This can be found under the **Moderation** > **Automation** menu item in your game admin settings.
-Add a new rule to the ruleset.
-The action should be **Cloud Cooking Webhook**, it should fire a webhook, and the when condition should match the payload field as illustrated:
-
-![Configuring a rules engine automation rule to fire a webhook on Cloud Cooking finalization events.](img/rbm-cc-webhook-config.png)
-
-The webhook will receive a response in the following shape:
-
-```json
-{
-  // Other fields will also be present on the payload.
-  // Refer to our "Rules Engine" documentation for details
-  "event_body": {
-    "game_id": 7049,
-    "workflow": "finalize",
-    "status": 200 // 200 for success, 422 for failure
-  }
-}
-```
-
-As implied, a success of `200` indicates the finalization operation succeeded. Whereas a `422` indicates failure.
-
-A visual representation of this flow is as follows.
-
-```mermaid
-sequenceDiagram
-    participant GAME as Studio Server
-    participant API as mod.io
-    participant AZURE as Azure Storage
-    autonumber
-
-    GAME->>API: Request S2S token
-    API-->>GAME: Return S2S token
-    GAME->>API: Request Azure SAS token
-    API-->>GAME: Return Azure SAS token
-    GAME->>AZURE: Upload new build
-    GAME->>API: Finalize / Re-Sync build
-    API->>API: Sync build with agents.
-    API->>GAME: Report build outcome via webhook.
-```
+![The Cloud Cooking storage account which holds the individual mod logs for the build.](img/cc-logs.png)

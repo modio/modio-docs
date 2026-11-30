@@ -65,7 +65,7 @@ If your game is using an official mod.io plugin, follow the relevant link below 
 * [Unity](/unity/user-authentication#single-sign-on)
 * [C++ SDK](/cppsdk/user-authentication#ssoexternal-authentication)
 
-If you are building something custom using the mod.io REST API, follow the [Meta Quest API instructions](/restapi/docs/authenticate-via-meta) to authenticate players using Meta Quest SSO, by calling the `/external/oculusauth` endpoint.
+If you are building something custom using the mod.io REST API, follow the [Meta Quest API instructions](/restapi/docs/authenticate-via-oculus) to authenticate players using Meta Quest SSO, by calling the `/external/oculusauth` endpoint.
 
 ## Next steps
 

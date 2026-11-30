@@ -74,6 +74,36 @@ Commit this folder to Source Control.
 
 No further action is required. When a user selects **Package Project** or builds via Visual Studio, Unreal Engine detects the SDK in `UE_SDKS_ROOT` and uses it automatically.
 
+## Overriding Unreal Turnkey SDK setup
+
+Cloud Cooking normally runs Unreal's **Turnkey** (`RunUAT.bat turnkey -Command=InstallSdk`) as part of building the studio's game cook image in order to install the platform SDKs needed for cooking. If the project predates Turnkey, or the studio maintains their own SDK/toolchain setup (for example, a custom Linux cross-compile toolchain), these steps can be overridden.
+
+This is done by uploading your own `unreal-image-init.hooks.ps1` file to the `scripts/` folder of the game's `clientbuild` storage container. This file is picked up automatically on every future image build. It is a plain PowerShell file that defines one or more of the following functions. If a function is present it will be called instead of mod.io default behaviour:
+
+| Function                   | When it runs                                       | Default behaviour if you don't define it |
+|----------------------------|-----------------------------------------------------|-------------------------------------------|
+| `ShouldInitTurnkey`        | Before Turnkey would normally run                  | Returns `$true` (Turnkey runs as normal) |
+| `PreTurnkeyConfiguration`  | Immediately before Turnkey runs | No-op |
+| `PostTurnkeyConfiguration` | Immediately after Turnkey runs  | No-op |
+
+### Example: skipping Turnkey and installing your own SDKs
+
+```powershell
+# unreal-image-init.hooks.ps1
+
+function ShouldInitTurnkey {
+    # Returning $false skips our Turnkey call entirely.
+    return $false
+}
+
+function PreTurnkeyConfiguration {
+    Write-Host "Installing our own Linux cross-compile toolchain..."
+    # ... your custom SDK/toolchain install steps go here ...
+}
+```
+
+Upload this file to `clientbuild/scripts/unreal-image-init.hooks.ps1` in the game's storage account and it will be used on the next image build. This does not require contacting mod.io to change the game's pipeline. If you only need to run some additional setup alongside our default Turnkey install (rather than replacing it), just omit `ShouldInitTurnkey` and define `PreTurnkeyConfiguration` and/or `PostTurnkeyConfiguration` instead.
+
 ## Relevant documentation
 
 - **Official Documentation:** [Using the AutoSDK System](https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-autosdk-system-in-unreal-engine)

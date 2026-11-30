@@ -118,11 +118,24 @@ Now that you’ve verified and onboarded your team, you are able to turn on and 
 - **Allow players to self-refund mod transactions on the website** - If this is enabled, it allows players to be able to refund UGC transactions from their dashboards within 30 days, and up to 8 times a year.
 - **Hide marketplace for users not in the Partner Program** - If this is turned on, users will not be able to see marketplace related menus and content unless they are part of the Partner Program.
 - **Enable selling mods in limited quantity** - If this is turned on, content sold on the marketplace can be limited to a quantity amount set by creators. Once that quantity has been exhausted, the mod will no longer be able to be sold on the marketplace. This is completely optional and controlled by creators unless force limited quantity is enabled.
+- **Enable shared purchases (cross-commerce) on PlayStation platforms** - Found under **Advanced options** and disabled by default. See [Shared purchases on PlayStation](#shared-purchases-on-playstation) before changing it.
 
 ![Marketplace Settings Flow](img/marketplace-settings.png)
 
 :::note
-Marketplace settings can be adjusted at any time through your dashboard.
+Marketplace settings can be adjusted at any time through your dashboard, except where noted below.
+:::
+
+### Shared purchases on PlayStation
+
+When **Enable shared purchases (cross-commerce) on PlayStation platforms** is disabled, purchases made on PlayStation platforms are not available on other platforms, and vice versa. Players are told this before purchasing on the mod.io website. On PlayStation, your title must tell players that purchases are only available on PlayStation platforms.
+
+![Enable shared purchases (cross-commerce) on PlayStation platforms](img/playstation-marketplace-isolation.png)
+
+:::warning[Before enabling shared purchases]
+Enabling shared purchases carries additional requirements for your title, see our [PlayStation documentation](/platforms/console-sdks) and speak to your mod.io representative before enabling.
+
+Once a live purchase has been made on a PlayStation platform, this setting can no longer be changed.
 :::
 
 ## Virtual Currency Packs

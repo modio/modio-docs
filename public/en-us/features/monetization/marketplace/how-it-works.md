@@ -39,7 +39,7 @@ When the Marketplace is set up with USD pricing, a pack of currency of the value
 
 When $1 is spent to purchase 100 Virtual Currency, and this Virtual Currency is then used to purchase a piece of content:
 
-* USD$0.48 (48%) is used to cover the payment processor fee (e.g. Steam, PlayStation™Store, XBOX, iOS, Android, or Thunes on Web), and the remainder is profit for the game studio
+* USD$0.48 (48%) is used to cover the payment processor fee (e.g. Steam, PlayStation™Store, XBOX, iOS, Android, or Tilia on Web), and the remainder is profit for the game studio
 * USD$0.52 (52%) is used to cover the fixed wholesale rate of the Virtual Currency, broken down as follows:
     - USD$0.4 (40%) is allocated to the Virtual Currency earnings pool (i.e. the Marketplace economy)
         - When these 100 Virtual Currency are spent, the default is for 70% of the currency to go to the creator, and 30% go to the studio (this split can be adjusted in your dashboard)
@@ -81,12 +81,12 @@ In this scenario, this leaves $4.1 that goes directly to the studio.
 
 **Additional examples for Virtual Currency Packs sales, via mod.io:**
 
-|         | **fee**                    | **100 Virtual Currency for $1** | **500 Virtual Currency for $5** | **1000 Virtual Currency for $10** |
-|---------|----------------------------|---------------------------------|---------------------------------|-----------------------------------|
-| Thunes  | 5%+$0.2                    | $0.25                           | $0.45                           | $0.70                             |
-| mod.io  | $0.0012 / Virtual Currency | $0.12                           | $0.60                           | $1.20                             |
-| VC pool | $0.004 / Virtual Currency  | $0.40                           | $2.00                           | $4.00                             |
-| Studio  | What's left                | $0.23                           | $1.95                           | $4.10                             |
+|          | **fee**                    | **100 Virtual Currency for $1** | **500 Virtual Currency for $5** | **1000 Virtual Currency for $10** |
+|----------|----------------------------|---------------------------------|---------------------------------|-----------------------------------|
+| Thunes   | 5%+$0.2                    | $0.25                           | $0.45                           | $0.70                             |
+| mod.io   | $0.0012 / Virtual Currency | $0.12                           | $0.60                           | $1.20                             |
+| VC pool  | $0.004 / Virtual Currency  | $0.40                           | $2.00                           | $4.00                             |
+| Studio   | What's left                | $0.23                           | $1.95                           | $4.10                             |
 
 The above covers the transaction for the purchase of Virtual Currency Packs. Following this, when the player purchases a piece of content using their Virtual Currency, we apply the revenue split set by the studio. So if a premium UGC item was sold for 1000 Virtual Currency and the studio had 70% go to the Creator and 30% go to the Studio then the Creator would get $2.8, and the Studio would get a further $1.2 on top of the money they’ve already earned from the currency pack sale.
 

@@ -49,7 +49,7 @@ These include:
 _Example Implementation: SnowRunner in-game UGC browser on XBOX_
 
 You can see examples of mod.io running on consoles in the following titles today:
-* [Baldur's Gate 3](https://mod.io/g/spaceengineers) - *XBOX Series X/S*, *PlayStation®5*
+* [Baldur's Gate 3](https://mod.io/g/baldursgate3) - *XBOX Series X/S*, *PlayStation®5*
 * [SnowRunner](https://mod.io/g/snowrunner) - *XBOX One*, *XBOX Series X/S*, *PlayStation®4 / PlayStation®5*, *Switch*
 * [Skater XL](https://mod.io/g/skaterxl) - *XBOX One*, *XBOX Series X/S*, *PlayStation®4 / PlayStation®5*, *Switch*
 
@@ -73,7 +73,7 @@ Want UGC on other platforms? Explore our list of [supported platforms](/getting-
 
 ## Where to access console documentation and modules
 
-For studios that have gained [platform approval](#gaining-platform-approval) by signing the appropriate NDA, we offer console modules for each SDK and accompanying documentation:  
+For studios that have gained [platform approval](/platforms/console-sdks#gaining-platform-approval) by signing the appropriate NDA, we offer console modules for each SDK and accompanying documentation:  
 
 * [PlayStation®4](https://docs.mod.io/partners/ps4)
 * [PlayStation®5](https://docs.mod.io/partners/ps5)
@@ -82,7 +82,7 @@ For studios that have gained [platform approval](#gaining-platform-approval) by 
 * [Nintendo Switch 2](https://docs.mod.io/partners/switch2)
 
 :::note[Premium Feature]
-Console support is a premium feature. These links will only work for studios who have signed up to one of our advanced service tiers and we have verified as being under the [applicable platform NDA](#gaining-platform-approval).
+Console support is a premium feature. These links will only work for studios who have signed up to one of our advanced service tiers and we have verified as being under the [applicable platform NDA](/platforms/console-sdks#gaining-platform-approval).
 
 If you believe you are but cannot access the documentation, [contact us](mailto:developers@mod.io) for assistance.
 :::

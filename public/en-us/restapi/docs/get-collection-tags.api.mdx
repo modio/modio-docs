@@ -1,0 +1,71 @@
+---
+id: get-collection-tags
+title: "Get Collection Tags"
+description: "Get all tags for the corresponding collection. Successful requests will return an array of [Tag Objects](/restapi/docs/schemas/tag-object)."
+sidebar_label: "Get Collection Tags"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNV9tu2zgQ/ZUBn9pAjp1sgbZ+y7bdontHm6JYFEZKiyOZDUVqyVFs19C/L4aULTl22qT70hdfxMs5M3Pmoo0gWQYx/Sgu+XuWCYUh97om7ayYitdIII0B3gWF80ALhNx5j6F2VmlbQu6MwZz3n8K7Js8xhKIx4PHfBgMFWGrD/6jxFqQF6b1cgyvg46Us4a/5Z8wpzB6NPQaStR4rl4dxyBdYyTAmWY5c3PL4VGTC1eglI71RYipKpKse/CoakolaelkhoWerNsLKCnmvrHCklciEZrNqSQtxYKusEN68FJlg7tqjElPyDWYi0RHTjaB1zddpS1iiF20mcCWr2qCYnrXZDq6n9S3QF7ud/wP6fACtJOGVVAp3uP826NcHwO+tXgHpit1e1RwQPsmBhqUMEG9gn99NYABKsvw62jvyrBWPtceAlmIUGZT1RLI8hX9cA7m0kC8wv46P0ehSzw0m8TkbH9bSoyXgeEJSBpADxQGvtMUo1tqFEA/eSNPgVrc6QKHRHDcqRH6ibWccAtZ2wMDr55MJf92yppf52yRzkYncWUJLvFvWtdF5tHH8OfCRzRBSEwct5tYg/Jedfj2rnHSCV5LkIf5FzCEGlNqyXzlqyRuBzeuMiqnGcSGswhC5z7wjeoyXBqicitcyg9MDXinut3nxvbwy4NA5diBWVh6tWb+89cq4XBr9hRV/cN0CYbccyfAJ0LYwDdocFczXURQXeY41jX6XtmxkibBAqdBnoLCQjaHAEnllS6PD4p7UBll0QOvk5CXLOJeEanpyAt/KJBZDyqVbGZSJwvlKUnr00/mQytmT58+fPTl78uxp2+4OphBz5rFIG8P1r0mS26f4Z1PN0TOVtC90BRgVaJtyoavPD6T1dNJju6IIeC/wcK3rGhW4G/Sn8HIQlQk01mAIcclrpdByUD91l3+CQhtC/0CWA5JGV/oIxz/kSldNBfYbjsKdn/Zon00m8KiSq8d30Y+w38n+bDLgT46kOZIa/PgI+8I19qFSezo5JrGWHwbMG88pwa1U1vrqGvn3jEu/kw0tznl08CiVmHHpXI1yZ0NTcZHYq4Kr0XK5HDGHUeMN2tylBrUa1d6pJj84EMsmkyS0QTubunmEH6JkItb4e6Ex6e0FO9TjF0R0NqhCWrhu2IjDBS3EVIy5/YTxppsq2nHf78N4s9f8h2ujbkTZevUdt4RUT3e+3XUkWevfkKt312K3O/babJvtwrA72D3IRGHcMl6uK7YspQEvOq+/RDvfeyOmYkFUh+l4XDl1qt3YuFLb2CNdncjF+E7FW5QKnDXrDKxjxbnG5xhi154jNwxddIVu6TUxlxc88CmVASpN4DwoNEjYHz4VSWgXQ1oDY5jbQY/6GaVHD5fuGpnoPP79ZavvXz+82nZ4viGtxpqpbeGGbTAZDBd/vzmA+IAmdxVyrnMRcEWhcy0N9EfSxBKH20JbBXiDfk0L7sZr14BFVCDnriHu05YFYEtYalps77jRMo05VtVOWwowR+OW7L4b9CHxOOMQ1y5QJW3fd+8YHfZM2PQDyQ82xXehJVzRuDZSW7ax8bHKpQT7GOd1NmnaD+6DHOOF2yP27TSbZWLhAvFlm81cBnzvTdvy45Q6XE6UDnJuuMcX0gT8igfvOy0ftS0Vnb3BfFt0YlG6P40fbIz+irXpjaA3c8Z/vGY7H+j6R2+7V6LH0L+hHUXeVk67HkJvGW2V9DCPD9Bvv6p9B4d90bazNhNpVh10tzTM3rsxvX51KbJY1vebR+oV3Q++/SizvqskcP5kBx3dvNmkptS2u/1p6c4T25fBtJk9NGvb9j8ZKLAq
+sidebar_class_name: "get api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get Collection Tags"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/games/{game-id}/collections/{collection-id}/collection-tags"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Get all tags for the corresponding collection. Successful requests will return an array of [Tag Objects](/restapi/docs/schemas/tag-object).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"collection-id","in":"path","description":"Collection ID","required":true,"schema":{"type":"integer"},"example":2},{"name":"date_added","in":"query","description":"Unix timestamp of date tag was added.","schema":{"type":"integer"}},{"name":"tag","in":"query","description":"String representation of the tag. You can check the eligible tags on the parent game object to determine all possible values for this field.","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Successful Request","content":{"application/json":{"schema":{"title":"Get Collection Tags","properties":{"data":{"description":"Array containing tag objects.","type":"array","items":{"title":"Tag Object","description":"Contains mod tag data.","properties":{"name":{"description":"Tag name.","type":"string","example":"Unity"},"name_localized":{"description":"The localized tag name influenced by the Accept-Language header, defaults to English.","type":"string","example":"Unity"},"date_added":{"description":"**Deprecated:** Unix timestamp of date tag was applied.","type":"integer","format":"int32","example":1499841487}},"type":"object"}},"result_count":{"description":"Number of results returned in this request.","type":"integer","format":"int32","example":70},"result_offset":{"description":"Number of results skipped over. Defaults to 0 unless overridden by `_offset` filter.","type":"integer","format":"int32","example":0},"result_limit":{"description":"Maximum number of results returned in the request. Defaults to 100 (max) unless overridden by `_limit` filter.","type":"integer","format":"int32","example":100},"result_total":{"description":"Total number of results found.","type":"integer","format":"int32","example":70}},"type":"object"}}}}}}
+>
+  
+</StatusCodes>
+
+
+      

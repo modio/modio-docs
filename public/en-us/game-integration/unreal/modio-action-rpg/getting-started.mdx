@@ -13,6 +13,8 @@ This project already includes all the relevant mod.io plugins as submodules, so 
 
 If you intend to test UGC that has been uploaded to the ARPG game profile, then it is required have the lowest supported Unreal Engine installed on your machine, as the project is compatible with these versions of the engine. Refer to the [Engine Compatibility](/unreal/modio-action-rpg#engine-compatibility) section for more details.
 
+If you intend to test real multiplayer sessions in the Session Browser, you will need the Steam client running and logged in with an account that owns the configured Steam app (your own App ID, or `480` if you do not have access to the mod.io app). Alternatively, fake sessions can be used for UI testing without Steam. See [Testing the Session Browser](/unreal/modio-action-rpg/modio-plugin-integration#testing-the-session-browser) for details.
+
 ### Cloning the Project
 
 Detailed instructions on setting up the project can be found in the [Action RPG GitHub repository](https://github.com/modio/modio-ue-actionrpg?tab=readme-ov-file#installation)
@@ -41,3 +43,5 @@ Source files used in the ActionRPGModio module:
 - **ActionRPGModioSubsystem**: This is the main subsystem for the Action RPG mod.io integration. It handles the initialization of the mod.io service, manages user authentication, and provides access to various mod.io features.
 - **UActionRPG_UGCProvider**: This is an ARPG implementation of the UGC provider interface, providing a way to load UGC uploaded to the mod.io service, as well as side loaded UGC for rapid iteration.
 - **MapBrowserWidgetBase**: This is the Map Browser UI, which allows players to browse and select maps to play. It shows examples of loading all UWorlds in the project, via either the AssetManager or AssetRegistry.
+- **UActionRPGSessionManagementProvider**: ARPG's session management provider for the Template UI Session Browser. Extends the Component UI default provider with support for fake sessions for testing.
+- **UActionRPGOnlineModManagementSubsystem**: Exposes Blueprint-callable session functions that forward to the registered session management provider, and handles syncing a session's UGC to the client as a temporary mod set.

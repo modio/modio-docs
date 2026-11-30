@@ -264,6 +264,10 @@ details | object (nullable) | Additional information associated with the transac
 
 #### PlayStation®
 
+:::info
+Send `X-Modio-Portal: ps` and `X-Modio-Platform` (`ps4` or `ps5`) so synced currency goes to the player's PlayStation wallet. See [PlayStation marketplace isolation](/restapi/platforms#playstation-marketplace-isolation).
+:::
+
 ##### Request
 
 `POST https://g-{your-game-id}.modapi.io/v1/me/iap/psn/sync`
@@ -875,11 +879,11 @@ mod | object | The mod that was purchased. See [Mod Object](/restapi/docs/schema
 
 ### 6. Get purchased UGC
 
-Once purchased, premium UGC is then available to the player by calling the [Get User Purchased](/restapi/docs/get-user-purchases) endpoint. This endpoint should be used to determine if a player owns a mod, and to act as a source of truth of if a player still owns the mod, for example in the event that the player refunds the transaction resulting in access to the Premium UGC being revoked.
+Once purchased, premium UGC is then available to the player by calling the [Get User Purchased](/restapi/docs/get-purchases-by-given-user) endpoint. This endpoint should be used to determine if a player owns a mod, and to act as a source of truth of if a player still owns the mod, for example in the event that the player refunds the transaction resulting in access to the Premium UGC being revoked. On PlayStation, send `X-Modio-Portal: ps` to return PlayStation purchases only.
 
 ##### Request
 
-`GET https://g-{your-game-id}.modapi.io/v1/me/purchased`
+`GET https://g-{your-game-id}.modapi.io/v1/users/:user-id/purchases`
 
 ##### Headers
 
@@ -889,11 +893,11 @@ Authorization|string|true|The user's mod.io access token.
 
 ##### Body
 
-See [API Reference](/restapi/docs/get-user-purchases) for full list of filters.
+See [API Reference](/restapi/docs/get-purchases-by-given-user) for full list of filters.
 
 
 ```
-GET https://g-{your-game-id}.modapi.io/v1/me/purchased HTTP/1.1
+GET https://g-{your-game-id}.modapi.io/v1/users/:user-id/purchases HTTP/1.1
 Accept: application/json
 Authorization: Bearer {access-token}
 ```

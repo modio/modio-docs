@@ -22,3 +22,14 @@ There are a few common reasons why UGC might not show up after subscribing:
   ```
   LogModioUGC: Error: UGC plugin version mismatch for MyUGC. Current Engine: 5.3.2-29314046+++UE5+Release-5.3, Plugin requires Engine: 5.5.0-0+UE5. Assuming incompatible.
   ```
+
+## No sessions appear in the Session Browser
+
+The Session Browser relies on the Steam Online Subsystem to discover sessions. Common reasons for an empty list:
+- You are running in the editor, or launched with `-nosteam`. Steam integration is only active in packaged builds.
+- The Steam client is not running, or is not logged in.
+- The logged-in Steam account does not own the app set by `SteamDevAppId` in `Config/DefaultEngine.ini`. Use your own App ID, or `480` if you do not have access to the mod.io app.
+- No other player is currently hosting a session. Sessions hosted from the same Steam account are not visible to that account.
+- The search timed out. Session searches time out after 5 seconds; try refreshing.
+
+To test the Session Browser without Steam, use another Online Subsystem, or enable fake sessions with the console command `modio.FakeSessions 1` or the launch argument `-AddFakeSessions`. See [Testing the Session Browser](/unreal/modio-action-rpg/modio-plugin-integration#testing-the-session-browser).

@@ -1,0 +1,33 @@
+---
+id: oauth-token-object
+title: "OAuth Token Object"
+description: "Token returned by the OAuth token endpoint."
+sidebar_label: "OAuth Token Object"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"token_type":"Bearer","expires_in":4,"access_token":"eyJ0eXAiOiXKV1QibCJhbLciOiJeiUzI1.....","refresh_token":"eyJ0eXAiOiXKV1QibCJhbLciOiJeiUzI1.....","scopes":"read,write","metadata":{}}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"OAuth Token Object"}
+>
+</Heading>
+
+
+
+Token returned by the OAuth token endpoint.
+
+<Schema
+  schema={{"title":"OAuth Token Object","description":"Token returned by the OAuth token endpoint.","required":["token_type","expires_in","access_token","scopes"],"properties":{"token_type":{"description":"Type of the token. Always `Bearer`.","type":"string","example":"Bearer"},"expires_in":{"description":"Seconds until the access token expires.","type":"integer","format":"int32","example":4},"access_token":{"description":"The access token, sent as `Authorization: Bearer <access_token>` on subsequent requests.","type":"string","example":"eyJ0eXAiOiXKV1QibCJhbLciOiJeiUzI1....."},"refresh_token":{"description":"Refresh token, returned only by the `authorization_code` and `refresh_token` grants. Exchange it at POST oauth/token with grant_type=refresh_token for a fresh access token.","type":"string","example":"eyJ0eXAiOiXKV1QibCJhbLciOiJeiUzI1....."},"scopes":{"description":"Scopes granted to the access token. Returned as a comma-delimited string for the `client_credentials` grant and as an array of strings for the other grants.","oneOf":[{"type":"string","example":"read,write"},{"type":"array","items":{"type":"string"},"example":["read","write"]}]},"metadata":{"description":"Client metadata attached to the token, keyed by scope. Returned by the `client_credentials` and `authorization_code` grants.","type":"object","additionalProperties":true}},"type":"object"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

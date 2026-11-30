@@ -51,6 +51,10 @@ This section assumes you have a game set up on Google Play console. Follow the o
 
 4. Click **Save** to save the product then click **Activate** to make the product available for purchase.
 
+:::important
+Leave the product's quantity set to one unit per transaction (do not enable multi-quantity purchases). mod.io grants one Creator Credits pack per purchase, so any additional units bought in the same transaction will not be credited to the user.
+:::
+
 5. Repeat steps 1-4 as needed based on how many products you offer for purchase in your game. Take note of the product ids as you will [need it later](#register-your-product-on-modio).
 
 ### Register your product on mod.io

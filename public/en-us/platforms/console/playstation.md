@@ -17,6 +17,7 @@ This guide includes:
 * [Consent](#consent)
 * [Moderation & Reporting](#moderation--reporting)
 * [Networking & storage](#networking--storage)
+* [Marketplace](#marketplace)
 
 ## Typical requirements
 
@@ -66,11 +67,19 @@ If you choose to use *PlayStation* authentication, it is a requirement from Sony
 
 On the PlayStation®4 / PlayStation®5, only UGC that follows the rules you have agreed with the first party should be made available to download and play. Our [moderation tools and web dashboard](/moderation) allow you to control this process and manage the types of UGC available without any additional development required. See [curation rules](/moderation/manual-curation#curation-rules) for how you can control what goes live.
 
-Another requirement, is that users can report UGC, and those reports must be actioned as appropiate. Our plugins have a process for reporting UGC built in. See [reporting](/moderation/community-reports) for details of how mod.io aggregates community reports so they can be easily managed.
+Another requirement, is that users can report UGC, and those reports must be actioned as appropriate. Our plugins have a process for reporting UGC built in. See [reporting](/moderation/community-reports) for details of how mod.io aggregates community reports so they can be easily managed.
 
 ## Networking & storage
 
 Storage space available for UGC will be limited, and allocation for space dedicated to UGC will require approval from Sony Interactive Entertainment, who will require you to manage a strict data budget. All games that implement mod.io services will require space for storing cached and downloaded data, as well as space for storing user-specific data.
+
+## Marketplace
+
+[Marketplace](/monetization/marketplace) is supported on *PlayStation®4* and *PlayStation®5*. By default, purchases made on PlayStation platforms are kept separate from purchases made on other platforms, and vice versa. This works with our plugins and SDKs with no additional setup.
+
+:::warning[Shared purchases (cross-commerce)]
+Supporting shared purchases across PlayStation and other platforms involves additional requirements from *Sony Interactive Entertainment*. Before changing this setting, read the Marketplace guide in the [PlayStation®4](https://docs.mod.io/partners/ps4/marketplace) or [PlayStation®5](https://docs.mod.io/partners/ps5/marketplace) SDK documentation (requires the [SDK Access step](#sdk-access)).
+:::
 
 ## More information
 
