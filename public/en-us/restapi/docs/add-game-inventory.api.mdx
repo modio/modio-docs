@@ -1,0 +1,71 @@
+---
+id: add-game-inventory
+title: "Add Game Inventory"
+description: "Create a game-level inventory that mods can attach and sell. Only game admins can create inventories, and inventories cannot be deleted. Successful request will return an [Inventory Object](/restapi/docs/schemas/inventory-object)."
+sidebar_label: "Add Game Inventory"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Add Game Inventory"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/games/{game-id}/inventories"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Create a game-level inventory that mods can attach and sell. Only game admins can create inventories, and inventories cannot be deleted. Successful request will return an [Inventory Object](/restapi/docs/schemas/inventory-object).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"title":"Create Inventory Request","required":["type","name","description","max_price"],"properties":{"type":{"description":"Free-form client mapping for the inventory. Does not need to be unique.","type":"string","maxLength":100,"example":"hat"},"name":{"type":"string","maxLength":100,"example":"Hat"},"description":{"description":"May be an empty string.","type":"string","maxLength":512,"example":""},"max_price":{"description":"Maximum price in mod.io VC tokens that a mod can set for this inventory. Cannot be changed.","type":"integer","minimum":1,"example":100},"archived":{"description":"Create the inventory archived (1) or not (0). Defaults to 0.","type":"integer","enum":[0,1],"example":0}},"type":"object"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"201":{"description":"Resource Created","content":{"application/json":{"schema":{"title":"Inventory Object","description":"A game-level inventory that mods can attach and sell.","required":["id","game_id","type","name","description","max_price","archived_at","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":1},"game_id":{"type":"integer","format":"int32","example":123},"type":{"type":"string","example":"hat"},"name":{"type":"string","example":"Hat"},"description":{"type":"string","example":""},"max_price":{"type":"integer","format":"int32","example":100},"archived_at":{"description":"Unix timestamp of when the inventory was archived, or 0 if it is not archived.","type":"integer","format":"int32","example":0},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793145600}},"type":"object"}}}},"403":{"description":"The authenticated user cannot manage this game, or the game is not onboarded to external purchases.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"14002":"The authenticated user does not have permission to update this game.","900013":"Monetization is disabled for this game.","900108":"External purchases are disabled for this game."}},"404":{"description":"The game does not exist, or inventories are not available for it.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}}},"422":{"description":"The request failed validation.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"13009":"The request failed validation."}}}}
+>
+  
+</StatusCodes>
+
+
+      

@@ -1,0 +1,33 @@
+---
+id: personal-access-token-info-object
+title: "Personal Access Token Info Object"
+description: ""
+sidebar_label: "Personal Access Token Info Object"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"user_id":12345,"scopes":["read"],"date_created":1602459884,"date_expires":1602459884,"expires_in":2764800}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Personal Access Token Info Object"}
+>
+</Heading>
+
+
+
+
+
+<Schema
+  schema={{"title":"Personal Access Token Info Object","properties":{"user_id":{"description":"ID of the user who owns the token.","type":"integer","format":"int32","example":12345},"scopes":{"description":"Array of scopes applied to this token.","type":"array","items":{"description":"Scope value","type":"string","example":"read"}},"date_created":{"description":"Unix timestamp of when the key was created.","type":"integer","format":"int32","example":1602459884},"date_expires":{"description":"Unix timestamp of when the key will expire.","type":"integer","format":"int32","example":1602459884},"expires_in":{"description":"Number of seconds until the token expires.","type":"integer","format":"int32","example":2764800}},"type":"object"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

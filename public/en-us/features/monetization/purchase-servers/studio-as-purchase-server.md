@@ -75,6 +75,31 @@ sequenceDiagram
 5. Studio Purchase Server informs mod.io to [finalize the transaction](#3-confirming-transaction), passing in the transaction ID from step 1. Only after this step will mod.io allocate Virtual Currency to a user.
 6. mod.io confirms the transaction has been finalized, and returns the players' updated wallet balance.
 
+### Selling purchasable items
+
+If your game sells [purchasable items](/monetization/purchasable-items), called inventories in the API, your purchase server uses the same intent and commit requests, with `paymentflow_type` set to `inventory`. mod.io charges the price the mod has set for the inventory, so your server sends the mod and inventory, not a price.
+
+```mermaid
+sequenceDiagram
+    participant PS as Studio Purchase Server
+    participant API as mod.io S2S API
+    autonumber
+
+    PS->>API: Initiate transaction (mod ID, inventory ID)
+    API->>PS: Transaction ID and price returned
+    PS->>PS: Take payment in your game
+    PS->>API: Confirm transaction
+    API->>PS: Confirmed, purchase recorded
+    PS->>PS: Give the item to the player
+```
+
+1. Your purchase server [begins a transaction](#request-inventory), sending the mod ID and inventory ID the player is buying, and a User Delegation Token for the player.
+2. mod.io checks the inventory is attached to the mod and returns the transaction ID and the price. The price and item name are fixed at this point, even if the mod changes them later.
+3. Your purchase server completes its side of the purchase.
+4. Your purchase server [confirms the transaction](#3-confirming-transaction) with the transaction ID from step 2.
+5. mod.io records the purchase against the player.
+6. Your game gives the item to the player.
+
 ## Implementation
 
 ### Idempotent requests
@@ -109,10 +134,11 @@ See below for further examples of an Idempotent Key being incorporated into requ
 
 This request acts as an indicator of intent, to inform mod.io you are beginning a transaction. This step is necessary for book-keeping in the event a player's platform entitlement is consumed, but a purchase server does not finalize the transaction. This is not ideal as the player has then had the entitlement removed from their platform inventory, and they also have not been awarded their mod.io Virtual Currency. The purchase server should save the returned _Transaction ID_ returned in this request for your book-keeping.
 
-We have two different request flows based on the operation that needs to be performed.
-This behaviour can be toggled via the `paymentflow_type` field which accepts `sku` or `in_ugc`.
+We have three different request flows based on the operation that needs to be performed.
+This behavior can be toggled via the `paymentflow_type` field which accepts `sku`, `in_ugc` or `inventory`.
 A `sku` request will mint Virtual Currency to the user's wallet, which they can use to purchase mods on the mod.io platform.
 An `in_ugc` request on the other hand, will mint and consume Virtual Currency immediately, which is primarily used for book-keeping and allocating funds to creators.
+An `inventory` request records the purchase of a [purchasable item](/monetization/purchasable-items) that a mod sells, at the price the mod has set.
 
 #### Request (sku)
 
@@ -268,6 +294,86 @@ gateway_fee|integer|The gateway fee of the purchase in the lowest denomination o
 transaction_type|string|The state of the transaction that was processed. E.g. CANCELLED, CLEARED, FAILED, PAID, PENDING, REFUNDED.
 meta|array|The metadata that was given in the transaction. This will include an embeded `external_line_items` array, echoing any data persisted by the provided `line_items` in the request.
 purchase_date|integer|The time of the purchase.
+
+#### Request (inventory)
+
+Use this flow when a player buys a [purchasable item](/monetization/purchasable-items) (an inventory) from a mod. The inventory must be attached to the mod, and mod.io charges the mod's price for it. Inventories attached to a mod can be bought even if they've since been archived.
+
+`POST https://g-{your-game-id}.modapi.io/v1/s2s/transactions/intent`
+
+##### Headers
+
+| Header                   | Type   | Required | Description                                                                                                                                          |
+|--------------------------|--------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Authorization            | string | true     | The valid service token created with your OAuth Credentials.                                                                                         |
+| X-Modio-Delegation-Token | string | false    | The User Delegation Token of the player making the purchase. Omit it only if mod.io has set up your game to buy inventories on your studio's behalf. |
+| X-Modio-Idempotent-Key   | string | true     | A value used to ensure that multiple identical requests are treated as a single request. See [idempotent requests](#idempotent-requests).            |
+
+##### Body
+
+| Parameter        | Type    | Required | Description                                                                               |
+|------------------|---------|----------|-------------------------------------------------------------------------------------------|
+| paymentflow_type | string  | true     | The payment flow this transaction is being processed under. `inventory` for this example. |
+| mod_id           | integer | true     | The ID of the mod the player is buying from.                                              |
+| inventory_id     | integer | true     | The ID of the inventory the player is buying. It must be attached to the mod.             |
+| portal           | string  | false    | The portal of the originating purchase.                                                   |
+| gateway_uuid     | string  | false    | An optional mapping alpha dash string that can be used to track this transaction.         |
+
+```http
+POST https://g-{your-game-id}.modapi.io/v1/s2s/transactions/intent HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+Accept: application/json
+X-Modio-Idempotent-Key: d720901c-a8ed-42ff-9343-39d4a3e16b18
+Authorization: Bearer {service-token}
+X-Modio-Delegation-Token: {user-delegation-token}
+
+paymentflow_type=inventory&mod_id=1001&inventory_id=12&gateway_uuid=1f1ecb47-0074-4092-8eda-f6a65aa2ce32
+```
+
+#### Response (inventory)
+
+```json
+{
+    "transaction_id": 897258250,
+    "gateway_uuid": "d859ad78-f984-44c5-96f9-c39bad415ad7",
+    "paymentflow_type": "inventory",
+    "gross_amount": 250,
+    "net_amount": 250,
+    "platform_fee": 0,
+    "gateway_fee": 0,
+    "transaction_type": "pending",
+    "meta": [
+        {
+            "mod_id": 1001,
+            "game_id": 101,
+            "buyer_id": 6990060,
+            "mod_name": "Glowing Sword",
+            "game_name": "Rogue Knight",
+            "token_name": "Gold",
+            "inventory_id": 12,
+            "inventory_name": "Red Hat"
+        }
+    ],
+    "purchase_date": 1715323164
+}
+```
+
+The response has the same fields as the [in_ugc response](#response-schema-in_ugc). Its `meta` also includes:
+
+| Name           | Type    | Description                                                        |
+|----------------|---------|--------------------------------------------------------------------|
+| inventory_id   | integer | The ID of the inventory being bought.                              |
+| inventory_name | string  | The mod's name for the inventory when the transaction was started. |
+
+To complete the purchase, [confirm the transaction](#3-confirming-transaction) as normal. You don't need to send the mod or inventory again. The commit response includes `paymentflow_type` set to `inventory`.
+
+##### Errors (inventory)
+
+| Status | Reason                                                                                           |
+|--------|--------------------------------------------------------------------------------------------------|
+| 401    | The `X-Modio-Delegation-Token` header is missing, and your game isn't set up to buy without one. |
+| 404    | The mod doesn't exist, or inventories aren't enabled for your game.                              |
+| 422    | The request is invalid, for example the inventory isn't attached to the mod.                     |
 
 ### 2. Consuming platform entitlement
 

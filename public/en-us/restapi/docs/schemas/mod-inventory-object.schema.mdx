@@ -1,0 +1,33 @@
+---
+id: mod-inventory-object
+title: "Mod Inventory Object"
+description: "A game inventory attached to a mod, with the mod's price, name and description. Archive state is inherited from the game inventory."
+sidebar_label: "Mod Inventory Object"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"id":501,"mod_id":456,"inventory_id":1,"price":10,"name":"silly hat","description":"A silly hat","date_added":1793145600,"date_updated":1793149200}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Mod Inventory Object"}
+>
+</Heading>
+
+
+
+A game inventory attached to a mod, with the mod's price, name and description. Archive state is inherited from the game inventory.
+
+<Schema
+  schema={{"title":"Mod Inventory Object","description":"A game inventory attached to a mod, with the mod's price, name and description. Archive state is inherited from the game inventory.","required":["id","mod_id","inventory_id","price","name","description","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":501},"mod_id":{"type":"integer","format":"int32","example":456},"inventory_id":{"type":"integer","format":"int32","example":1},"price":{"type":"integer","format":"int32","example":10},"name":{"type":"string","example":"silly hat"},"description":{"type":"string","example":"A silly hat"},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793149200}},"type":"object"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

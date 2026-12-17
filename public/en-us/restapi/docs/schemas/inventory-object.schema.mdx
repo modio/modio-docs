@@ -1,0 +1,33 @@
+---
+id: inventory-object
+title: "Inventory Object"
+description: "A game-level inventory that mods can attach and sell."
+sidebar_label: "Inventory Object"
+hide_title: true
+hide_table_of_contents: true
+schema: true
+sample: {"id":1,"game_id":123,"type":"hat","name":"Hat","description":"","max_price":100,"archived_at":0,"date_added":1793145600,"date_updated":1793145600}
+custom_edit_url: null
+---
+
+import Schema from "@theme/Schema";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Inventory Object"}
+>
+</Heading>
+
+
+
+A game-level inventory that mods can attach and sell.
+
+<Schema
+  schema={{"title":"Inventory Object","description":"A game-level inventory that mods can attach and sell.","required":["id","game_id","type","name","description","max_price","archived_at","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":1},"game_id":{"type":"integer","format":"int32","example":123},"type":{"type":"string","example":"hat"},"name":{"type":"string","example":"Hat"},"description":{"type":"string","example":""},"max_price":{"type":"integer","format":"int32","example":100},"archived_at":{"description":"Unix timestamp of when the inventory was archived, or 0 if it is not archived.","type":"integer","format":"int32","example":0},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793145600}},"type":"object"}}
+  schemaType={"response"}
+>
+  
+</Schema>
+            

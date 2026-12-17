@@ -473,6 +473,58 @@ Interface for objects that provide portal/platform specific implementations
 
 
 
+#### Unprepare Filesystem to Use Path
+
+
+![nd_img_ModioPortalInterface_UnprepareFilesystemToUsePath.png](img/refdocs/nd_img_ModioPortalInterface_UnprepareFilesystemToUsePath.png)
+
+```cpp
+void UnprepareFilesystemToUsePath(FString UgcPath)
+```
+
+
+
+
+
+
+
+#### Show Store Empty Message
+
+
+
+![nd_img_ModioPortalInterface_ShowStoreEmptyMessage.png](img/refdocs/nd_img_ModioPortalInterface_ShowStoreEmptyMessage.png)
+
+```cpp
+bool ShowStoreEmptyMessage()
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPortalInterface`|
+</RefTable>
+
+
+
+##### Returns
+true if a message was shown, false otherwise
+
+
+
+
+
+
+
+
+
+
+
 #### Should Show SKUInformation
 
 
@@ -3991,6 +4043,53 @@ void K2_GetGameInfoAsync(FModioGameID GameID, FOnGetGameInfoDelegate Callback)
 
 
 
+#### GetCollectionTagOptionsAsync
+
+Fetches the available tags used on collections for the current game. These tags can then be used in conjunction with the FilterParams passed to [`ListModCollectionsAsync`](#listmodcollectionsasync) Will be cached when first received
+
+![nd_img_ModioSubsystem_K2_GetCollectionTagOptionsAsync.png](img/refdocs/nd_img_ModioSubsystem_K2_GetCollectionTagOptionsAsync.png)
+
+```cpp
+void K2_GetCollectionTagOptionsAsync(FOnGetCollectionTagOptionsDelegate Callback)
+```
+
+
+##### Requirements
+* _initialized-sdk_
+* _no-rate-limiting_
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioSubsystem`|
+|`Callback`|Callback providing a status code and an optional `ModioModTagOptions` object containing the available collection tags|
+</RefTable>
+
+
+
+
+
+
+##### Error Values
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`NetworkError`|Couldn't connect to mod.io servers
+|`SDKNotInitialized`|SDK not initialized
+|`RateLimited`|Too many frequent calls to the API. Wait some time and try again.
+</RefTable>
+
+
+
+
+
+
+
+
 #### GetAvailableUserEntitlementsAsync
 
 
@@ -4739,6 +4838,43 @@ bool IsUsingBackgroundThread()
 
 
 
+#### Is Mod Management Enabled
+
+Checks if the automatic management process is currently enabled
+
+![nd_img_ModioSubsystem_IsModManagementEnabled.png](img/refdocs/nd_img_ModioSubsystem_IsModManagementEnabled.png)
+
+```cpp
+bool IsModManagementEnabled()
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioSubsystem`|
+</RefTable>
+
+
+
+##### Returns
+True if automatic management is currently enabled
+
+
+
+
+
+
+
+
+
+
+
 #### Is Mod Management Busy
 
 Checks if the automatic management process is currently installing or removing mods
@@ -5115,7 +5251,8 @@ Full game profile with extended information
 | `EGameMaturityFlags` | `GameMaturityOptions` | Maturity options for the game |
 | `FString` | `VirtualTokenName` | Name of the Virtual Tokens for this game |
 | `TArray<FModioGamePlatform>` | `PlatformSupport` | Platforms that are supported by this title |
-| `TArray<FModioModTagInfo>` | `TagOptions` | Tags available for this game |
+| `TArray<FModioTagInfo>` | `TagOptions` | Tags available for mods belonging to this game |
+| `TArray<FModioTagInfo>` | `CollectionTagOptions` | Tags available for collections belonging to this game |
 | `TArray<FModioPlacement>` | `Placements` | Placements available for this game |
 | `EModioGameCloudCookingStatus` | `CloudCookingStatus` | Cloud Cooking status for this game |
 </RefTable>
@@ -5170,9 +5307,9 @@ Class storing a set of filter parameters for use in [`ListAllModsAsync`](#listal
 
 ---
 
-### ModioModTagInfo 
+### ModioTagInfo 
 
-Metadata about a group of tags that can be used for filtering mods
+Metadata about a group of tags that can be used for filtering mods or collections
 
 
 
@@ -5437,6 +5574,112 @@ Contains media URLs to the icon for the game
 
 ---
 
+### ModioGuideInfoList 
+
+Strong type struct to wrap multiple GuideInfo indexed by a paged result
+
+
+
+
+
+
+
+
+
+
+
+---
+
+### ModioGuideInfo 
+
+Metadata about a Guide
+
+
+
+
+
+
+
+
+##### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioGuideID` | `GuideID` | Unique Guide ID |
+| `FModioGameID` | `GameID` | Associated Game ID |
+| `FDateTime` | `DateAdded` | Unix timestamp of date the Guide was registered |
+| `FDateTime` | `DateUpdated` | Unix timestamp of date the guide was updated |
+| `FDateTime` | `DateLive` | Unix timestamp of date the guide was set live |
+| `FModioLogo` | `Logo` | Contains media URLs to the logo for the guide |
+| `FModioUser` | `GuideSubmittedBy` |  |
+| `FString` | `Name` | Name of the guide |
+| `FString` | `URL` | URL for accessing the guide |
+| `FString` | `Summary` | Summary of the guide's content |
+| `FString` | `GuideDescription` | Description of the guide. Contains HTML. |
+</RefTable>
+
+
+
+---
+
+### ModioUser 
+
+Object representing a mod.io user profile information
+
+
+
+
+
+
+
+
+##### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioUserID` | `UserId` | User's unique ID |
+| `FString` | `Username` | Name chosen by the user |
+| `FDateTime` | `DateOnline` | Unix timestamp of the last time the user was online |
+| `FString` | `ProfileUrl` | URL of the user's mod.io profile |
+| `FString` | `DisplayNamePortal` | Display name of this User for the given Portal, if their account is linked |
+</RefTable>
+
+
+
+---
+
+### ModioUserID 
+
+Strong type struct to wrap a UserID which uniquely identifies a user in mod.io
+
+
+
+
+
+
+
+
+
+
+
+---
+
+### ModioGuideID 
+
+Strong type struct to wrap a GuideID to uniquely identify a single Guide in mod.io
+
+
+
+
+
+
+
+
+
+
+
+---
+
 ### ModioModCollectionInfoList 
 
 Strong type struct to wrap multiple ModCollectionInfo indexed by a paged result
@@ -5546,9 +5789,41 @@ Trivial Blueprint-compatible wrapper around an unsigned 64-bit integer
 
 ---
 
-### ModioUser 
+### ModioModCollectionID 
 
-Object representing a mod.io user profile information
+Strong type struct to wrap a ModCollectionID to uniquely identify collections of user-generated content.
+
+
+
+
+
+
+
+
+
+
+
+---
+
+### ModioModFileCookList 
+
+Strong type struct to wrap multiple ModFileCook indexed by a paged result
+
+
+
+
+
+
+
+
+
+
+
+---
+
+### ModioModFileCookInfo 
+
+Full mod file cook data including the platform it's cooked for, the current status and logs
 
 
 
@@ -5561,20 +5836,77 @@ Object representing a mod.io user profile information
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
-| `FModioUserID` | `UserId` | User's unique ID |
-| `FString` | `Username` | Name chosen by the user |
-| `FDateTime` | `DateOnline` | Unix timestamp of the last time the user was online |
-| `FString` | `ProfileUrl` | URL of the user's mod.io profile |
-| `FString` | `DisplayNamePortal` | Display name of this User for the given Portal, if their account is linked |
+| `FModioCookUuid` | `CookUuid` | The UUID of a cook. |
+| `FModioFileMetadataID` | `Modfile` | Unique modfile id. |
+| `TArray<FModioGamePlatform>` | `Platform` | The platform being cooked for |
+| `EModioModFileCookStatus` | `Status` | The platform being cooked for |
+| `FDateTime` | `DateAdded` | Unix timestamp the cook was started. |
+| `FDateTime` | `DateUpdated` | Unix timestamp the cook was last updated. |
+| `FModioModFileCookMetadata` | `Metadata` | The metadata of the cook. |
+| `TArray<FModioModFileCookLog>` | `Logs` | The logs of the cook. |
+| `FString` | `Filename` | Filename including extension. |
+| `FModioUnsigned64` | `Filesize` | Size of the file in bytes. |
+| `FString` | `Version` | Release version this file represents. |
 </RefTable>
 
 
 
 ---
 
-### ModioUserID 
+### ModioModFileCookLog 
 
-Strong type struct to wrap a UserID which uniquely identifies a user in mod.io
+Strong type struct to represent information about mod file cook log entries
+
+
+
+
+
+
+
+
+##### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `bool` | `bIsPrivate` |  |
+| `EModioModFileCookLogSeverity` | `Level` |  |
+| `FString` | `Message` |  |
+</RefTable>
+
+
+
+---
+
+### ModioModFileCookMetadata 
+
+Strong type struct to represent metadata information for a mod file cook
+
+
+
+
+
+
+
+
+##### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioUnsigned64` | `CookTimeSeconds` |  |
+| `FModioUnsigned64` | `DownloadTimeSeconds` |  |
+| `FModioUnsigned64` | `FileCompressionTimeSeconds` |  |
+| `FModioUnsigned64` | `FileDecompressionTimeSeconds` |  |
+| `FModioUnsigned64` | `TotalJobTimeSeconds` |  |
+| `FModioUnsigned64` | `UploadTimeSeconds` |  |
+</RefTable>
+
+
+
+---
+
+### ModioFileMetadataID 
+
+Strong type struct to store the associated metadata to a mod file
 
 
 
@@ -5588,9 +5920,9 @@ Strong type struct to wrap a UserID which uniquely identifies a user in mod.io
 
 ---
 
-### ModioModCollectionID 
+### ModioCookUuid 
 
-Strong type struct to wrap a ModCollectionID to uniquely identify collections of user-generated content.
+Strong type struct to wrap a Uuid uniquely identifying a mod file cook job
 
 
 
@@ -5641,6 +5973,7 @@ Full mod profile including current release information, media links, and stats
 | `FString` | `ProfileDescription` | Detailed description in HTML format |
 | `FString` | `ProfileDescriptionPlaintext` | Detailed description in plaintext |
 | `FString` | `ProfileURL` | URL to the mod profile |
+| `FString` | `HomepageURL` | URL to the mod's official homepage, or empty if it has none |
 | `FModioUser` | `ProfileSubmittedBy` | Information on the user who submitted the mod |
 | `FDateTime` | `ProfileDateAdded` | Unix timestamp of the date the mod was registered |
 | `FDateTime` | `ProfileDateUpdated` | Unix timestamp of the date the mod was updated |
@@ -5848,25 +6181,9 @@ Strong type struct to wrap a ModID to uniquely identify user-generated content
 
 ---
 
-### ModioFileMetadataID 
-
-Strong type struct to store the associated metadata to a mod file
-
-
-
-
-
-
-
-
-
-
-
----
-
 ### ModioModTagOptions 
 
-Strong type struct to wrap multiple ModTagInfo indexed by a paged result
+Strong type struct to wrap multiple TagInfo indexed by a paged result
 
 
 
@@ -6039,6 +6356,22 @@ Struct to wrap EntitlementList into an optional parameter
 
 ---
 
+### ModioOptionalModTagOptions 
+
+Strong type struct that wraps mod tag options in an optional value
+
+
+
+
+
+
+
+
+
+
+
+---
+
 ### ModioOptionalUserList 
 
 Struct to wrap UserList into an optional parameter
@@ -6135,22 +6468,6 @@ Strong type struct to store an optional ModInfo parameter
 
 ---
 
-### ModioOptionalModTagOptions 
-
-Strong type struct that wraps mod tag options in an optional value
-
-
-
-
-
-
-
-
-
-
-
----
-
 ### ModioOptionalTerms 
 
 Struct to store an optional value for the terms of service
@@ -6202,6 +6519,22 @@ Strong type struct to wrap uint64 as an optional value
 ### ModioOptionalModCollectionInfoList 
 
 Struct to wrap ModCollectionInfoList into an optional parameter
+
+
+
+
+
+
+
+
+
+
+
+---
+
+### ModioOptionalGuideInfoList 
+
+Struct to wrap GuideInfoList into an optional parameter
 
 
 
@@ -6555,6 +6888,22 @@ Class representing a list of entitlement consumption statuses that may be a page
 
 ---
 
+### ModioOptionalGuideInfo 
+
+Strong type struct to store an optional GuideInfo parameter
+
+
+
+
+
+
+
+
+
+
+
+---
+
 ### ModioInitializeOptions 
 
 Struct type to store the initialization options used by the mod.io SDK
@@ -6636,6 +6985,22 @@ Struct type to store the handle when a new mod is created
 
 ---
 
+### ModioOptionalModFileCook 
+
+Strong type struct to store an optional ModFileCook parameter
+
+
+
+
+
+
+
+
+
+
+
+---
+
 ### ModioModProgressInfo 
 
 Strong type struct representing the progress of a mod installation or update
@@ -6669,6 +7034,34 @@ Struct strong type to wrap an optional value for the ModProgressInfo
 
 
 
+
+
+
+---
+
+### ModioModTagInfo 
+
+Metadata about a group of tags that can be used for filtering mods
+
+
+
+
+
+
+
+
+##### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FString` | `TagGroupName` | Raw unlocalized tag group name |
+| `TArray<FString>` | `TagGroupValues` | Valid raw unlocalized tag values this group contains |
+| `TMap<FString,FText>` | `TagGroupNameLocalizationData` | Culture code -> localized tag category name mapping for all configured languages |
+| `TArray<FModioModTagLocalizationData>` | `TagGroupValueLocalizationData` | Localization data for this tag category's values in all configured languages |
+| `bool` | `bAllowMultipleSelection` | True if multiple tags from the group can be used simultaneously |
+| `bool` | `bHidden` | True if only visible by admins |
+| `bool` | `bLocked` | True if only editable by admins |
+</RefTable>
 
 
 
@@ -6946,6 +7339,22 @@ Strong type struct to wrap Token Pack ID
 
 ---
 
+### ModioResourceID 
+
+Strong type struct to wrap a resource ID
+
+
+
+
+
+
+
+
+
+
+
+---
+
 ### ModioPresetFilterParams 
 
 Helper struct for named preset filter parameters
@@ -6967,6 +7376,7 @@ Helper struct for named preset filter parameters
 | `EModioSortDirection` | `Direction` | Sorting direction (default is ascending) |
 | `EModioSortFieldType` | `SortField` | Field to use for sorting (default is ID) |
 | `EModioRevenueFilterType` | `RevenueField` | Field to use for revenue (default is FreeAndPaid) |
+| `EModioDisplaySize` | `DisplaySize` | Field to use for display size (default is small) |
 | `TSoftClassPtr<UWidget> ` | `TileWidgetClass` | Field to use for the widget class (default is nullptr) |
 | `int64` | `Count` | Number of results to return |
 </RefTable>
@@ -7069,6 +7479,22 @@ This class is part of an experimental feature and is subject to change.
 | `FModioUnsigned64` | `TotalFilesize` | Total size of all the dependency files in bytes. |
 | `FModioUnsigned64` | `TotalFilesizeUncompressed` | Total size of the uncompressed dependency files in bytes. |
 </RefTable>
+
+
+
+---
+
+### ModioOptionalModFileCookList 
+
+Struct to wrap ModInfoList into an optional parameter
+
+
+
+
+
+
+
+
 
 
 
@@ -10648,12 +11074,12 @@ An array of FModioModInfo objects representing the mods in the list
 
 ### Get Tags
 
-Retrieve the tags from a mod tag options list
+Retrieve the tags from a tag options list
 
 ![nd_img_ModioModTagOptionsLibrary_GetTags.png](img/refdocs/nd_img_ModioModTagOptionsLibrary_GetTags.png)
 
 ```cpp
-TArray<FModioModTagInfo> GetTags(FModioModTagOptions ModTags)
+TArray<FModioTagInfo> GetTags(FModioModTagOptions ModTags)
 ```
 
 
@@ -10665,13 +11091,13 @@ TArray<FModioModTagInfo> GetTags(FModioModTagOptions ModTags)
 <RefTable colWidths={['30%', '70%']} stripes="odd">
 | | |
 |-|-|
-|`ModTags`|The mod tag options list to retrieve tags from|
+|`ModTags`|The tag options list to retrieve tags from|
 </RefTable>
 
 
 
 #### Returns
-An array of FModioModTagInfo representing the tags available for a mod
+An array of FModioTagInfo representing the available tags
 
 
 
@@ -10854,6 +11280,48 @@ FModioReportParams MakeReportForUser(FModioUserID User, EModioReportType Type, F
 |-|-|
 |`User`|The ID of the User being reported|
 |`Type`|The nature of the content report (e.g., abuse, inappropriate behavior)|
+|`ReportDescription`|A description of why the content is being reported|
+|`ReporterName`|Name of the submitting user. Recommended for DMCA reports, but may be empty|
+|`ReporterContact`|Contact details of the submitting user. Recommended for DMCA reports, but may be empty|
+</RefTable>
+
+
+
+#### Returns
+A struct containing the report parameters
+
+
+
+
+
+
+
+
+---
+
+
+
+### Make Report for Resource
+
+Creates a content report for a resource.
+
+![nd_img_ModioReportLibrary_MakeReportForResource.png](img/refdocs/nd_img_ModioReportLibrary_MakeReportForResource.png)
+
+```cpp
+FModioReportParams MakeReportForResource(FModioResourceID Resource, EModioReportType Type, FString ReportDescription, FString ReporterName, FString ReporterContact)
+```
+
+
+
+
+
+
+#### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Resource`|The ID of the content being reported|
+|`Type`|The nature of the content report (e.g., abuse, inappropriate content)|
 |`ReportDescription`|A description of why the content is being reported|
 |`ReporterName`|Name of the submitting user. Recommended for DMCA reports, but may be empty|
 |`ReporterContact`|Contact details of the submitting user. Recommended for DMCA reports, but may be empty|
@@ -12265,6 +12733,43 @@ Enum representing a mod's server-side status
 
 ---
 
+### EModioModFileCookLogSeverity {#EModioModFileCookLogSeverity} 
+
+Log level of mod file cook log entries
+
+
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+| `Trace` |  |
+| `Debug` |  |
+| `Information` |  |
+| `Warning` |  |
+| `Error` |  |
+| `Critical` |  |
+| `None` |  |
+</RefTable>
+
+---
+
+### EModioModFileCookStatus {#EModioModFileCookStatus} 
+
+Enum Possible status as received from the server
+
+
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+| `Queued` |  |
+| `Cooking` |  |
+| `Successful` |  |
+| `Failed` |  |
+| `ModerationPending` |  |
+| `ModerationRejected` |  |
+</RefTable>
+
+---
+
 ### EModioVirusStatus {#EModioVirusStatus} 
 
 If the file has been found to be malicious or not
@@ -12783,6 +13288,21 @@ Enum indicating the duration from which results should be included
 | `ThreeMonths` |  |
 | `Year` |  |
 | `AllTime` |  |
+</RefTable>
+
+---
+
+### EModioDisplaySize {#EModioDisplaySize} 
+
+Enum indicating display size options
+
+
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+| `Small` | Small size (default)) |
+| `Medium` | Medium size |
+| `Large` | Large size |
 </RefTable>
 
 ---

@@ -1,0 +1,79 @@
+---
+id: sync-mod-inventories
+title: "Sync Mod Inventories"
+description: "Replace the complete set of game inventories attached to a monetized mod. New entries are attached, existing entries are updated in place and omitted entries are detached; an empty array detaches everything. Archived inventories cannot be newly attached, but existing attachments to them can stay. The sync is all-or-nothing: if any entry fails validation, no attachments change. Successful request will return the synced [Mod Inventory Objects](/restapi/docs/schemas/mod-inventory-object), or an empty array when none remain."
+sidebar_label: "Sync Mod Inventories"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "put api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Sync Mod Inventories"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/games/{game-id}/mods/{mod-id}/inventories"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Replace the complete set of game inventories attached to a monetized mod. New entries are attached, existing entries are updated in place and omitted entries are detached; an empty array detaches everything. Archived inventories cannot be newly attached, but existing attachments to them can stay. The sync is all-or-nothing: if any entry fails validation, no attachments change. Successful request will return the synced [Mod Inventory Objects](/restapi/docs/schemas/mod-inventory-object), or an empty array when none remain.
+
+
+
+:::tip
+
+[Rules engine](/moderation/rules-engine) applies here.
+
+:::
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"mod-id","in":"path","description":"Mod ID","required":true,"schema":{"type":"integer"},"example":1}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"title":"Sync Mod Inventories Request","required":["inventories"],"properties":{"inventories":{"description":"The complete set of inventories to attach to the mod. Omitted attachments are detached and an empty array detaches everything.","type":"array","items":{"required":["inventory_id","price"],"properties":{"inventory_id":{"type":"integer","format":"int32","example":1},"price":{"description":"Price in mod.io VC tokens, at or below the inventory's max_price.","type":"integer","format":"int32","minimum":1,"example":10},"name":{"description":"Defaults to the game inventory's name when omitted or empty.","type":"string","maxLength":100,"example":"silly hat"},"description":{"description":"May be an empty string. Defaults to the game inventory's description when omitted.","type":"string","maxLength":512,"example":"A silly hat"}},"type":"object"},"maxItems":100}},"type":"object"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Successful operation.","content":{"application/json":{"schema":{"type":"array","items":{"title":"Mod Inventory Object","description":"A game inventory attached to a mod, with the mod's price, name and description. Archive state is inherited from the game inventory.","required":["id","mod_id","inventory_id","price","name","description","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":501},"mod_id":{"type":"integer","format":"int32","example":456},"inventory_id":{"type":"integer","format":"int32","example":1},"price":{"type":"integer","format":"int32","example":10},"name":{"type":"string","example":"silly hat"},"description":{"type":"string","example":"A silly hat"},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793149200}},"type":"object"}}}}},"403":{"description":"The authenticated user cannot manage this mod, or the game or mod is not onboarded to external purchases.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"15013":"The authenticated user does not have permission to update this mod.","900013":"Monetization is disabled for this game.","900014":"Monetization is disabled for this mod.","900041":"The authenticated user is not an approved partner for this game.","900108":"External purchases are disabled for this game.","900109":"External purchases are disabled for this mod."}},"404":{"description":"The game or mod does not exist, or inventories are not available for the game.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}}},"422":{"description":"The request failed validation, for example an inventory from another game, a price above the inventory's max_price, or a new attachment to an archived inventory. No attachments were changed.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"13009":"The request failed validation."}}}}
+>
+  
+</StatusCodes>
+
+
+      

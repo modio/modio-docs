@@ -15,6 +15,7 @@ This guide covers:
 * [User purchases](#user-purchases)
 * [Paid UGC](#paid-ugc)
 * [Managing file access](#managing-file-access)
+* [Inventories](#inventories)
 * [General Monetization endpoints](#general-monetization-endpoints)
 
 ## PlayStation marketplace isolation
@@ -61,7 +62,30 @@ To get a list of all the paid mods in the marketplace, call the following endpoi
 
 ## Managing file access
 
-The API has a number of game options that can be enabled to manage file CDN access to mods. Please see the value of `api_access_options` in the game object returned by the endpoint: [get game](/restapi/docs/get-game). This can be managed via the web interface or the API. The recommended option is to use a bit of 4 and above or 8. This will require the user's authentication token to be supplied when attempting to download the mod. When bitwise of 8 is enabled, we will also check if the user owns the mod before allowing the download.
+The API has a number of game options that can be enabled to manage file CDN access to mods. Please see the value of `api_access_options` in the game object returned by the endpoint: [get game](/restapi/docs/get-game). This can be managed via the web interface or the API.
+
+- `4` (Authorised downloads) requires the user's bearer token to be supplied when downloading a mod.
+- `8` (Paid downloads) requires the user's bearer token and checks that the user owns premium UGC before allowing the download.
+
+Neither option is on by default, so premium UGC can be downloaded without purchase unless your game turns on `8`. See [Download Protection](/monetization/download-protection) for what each option does and how to turn it on.
+
+## Inventories
+
+Inventories are the API name for [purchasable items](/monetization/purchasable-items): an inventory is an item type your game defines, and a mod inventory is an inventory a mod sells at its own price. If purchasable items are enabled for your game, use these endpoints:
+
+- [Get Game Inventories](/restapi/docs/get-game-inventories) lists your game's inventories. Filter with `archived=0` for active inventories only, or `archived=1` for archived ones.
+- [Add Game Inventory](/restapi/docs/add-game-inventory) and [Edit Game Inventory](/restapi/docs/edit-game-inventory) create, update and archive inventories. Only game admins can call them, and `max_price` can't be changed after an inventory is created.
+- [Get Mod Inventories](/restapi/docs/get-mod-inventories) lists the inventories a mod sells, with the mod's price, name and description for each. Call it from your game to show what a mod sells.
+- [Sync Mod Inventories](/restapi/docs/sync-mod-inventories) sets the inventories a mod sells.
+
+Sync Mod Inventories replaces the mod's full list each time:
+
+- Inventories in the request are added, or updated if the mod already sells them.
+- Inventories left out of the request are removed. An empty list removes everything.
+- The update is all or nothing. If any entry is invalid, for example a price above the inventory's `max_price`, nothing changes.
+- A mod can sell up to 100 inventories. An archived inventory can stay on a mod, but can't be newly added.
+
+Prices and `max_price` are in Virtual Currency. Purchases are recorded by your purchase server. See [Selling purchasable items](/monetization/studio-as-purchase-server#selling-purchasable-items).
 
 ## General Monetization endpoints
 

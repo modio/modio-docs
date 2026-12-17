@@ -7,7 +7,7 @@ sidebar_position: 0
 
 # Monetization
 
-The inclusion of UGC in your game can create opportunities to generate revenue for your studio and for content creators. Marketplace is our monetization solution for buying and selling premium UGC, and we currently have more monetization options in the works.
+The inclusion of UGC (user-generated content) in your game can create opportunities to generate revenue for your studio and for content creators. Marketplace is our monetization solution for buying and selling premium UGC, and we currently have more monetization options in the works.
 
 ## Marketplace
 
@@ -18,6 +18,10 @@ mod.io provides a complete end-to-end UGC monetization solution with [Marketplac
 ## Partner Program
 
 The [Partner Program](/monetization/partner) is an optional system that provides the ability to vet content creators who wish to monetize their UGC creations.
+
+## Purchasable items
+
+[Purchasable items](/monetization/purchasable-items) let creators sell in-game items, such as hats or pets, from their UGC. You define the types of items that your game supports and their max price, and creators set their own price.
 
 ## Purchase servers
 

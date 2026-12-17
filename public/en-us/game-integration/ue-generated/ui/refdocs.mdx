@@ -1803,6 +1803,7 @@ The selector widget
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
+| `FModioCommandSelectedMulticast` | `OnCommandSelectedDelegate` |  |
 </RefTable>
 
 
@@ -1957,6 +1958,7 @@ float GetItemCountOnScreen() const
 | `int32` | `DefaultLoopingListItemOffset` |  |
 | `float` | `DefaultItemScrollOffset` |  |
 | `float` | `MinimumLoopingTiles` |  |
+| `float` | `MinimumTilesForViewMore` |  |
 | `bool` | `bLoopTiles` |  |
 | `TSubclassOf<UUserWidget>` | `ViewMoreButtonClass` |  |
 | `float` | `ScrollCheckPadding` |  |
@@ -2930,6 +2932,371 @@ void OnUserScrolledHandle(float CurrentOffset)
 | `int32` | `NavigationScrollOffsetStep` |  |
 | `float` | `NavigationScrollOffsetSpeed` |  |
 | `TObjectPtr<UWidgetNavigation>` | `UserDefinedNavigation` |  |
+</RefTable>
+
+
+
+---
+
+#### ModioDefaultSessionList 
+
+
+
+###### Inheritance Hierarchy
+-> ListView-> ListViewBase-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioScrollableOffsetChangedMulticast` | `OnScroll` | Passes `this` as ScrollableContext |
+| `FModioOnObjectSelectionChangedMulticast` | `OnSelectedValueChanged` |  |
+| `FModioClickableOnClickedMulticast` | `OnSessionClicked` |  |
+</RefTable>
+
+
+
+---
+
+#### ModioDefaultSessionListing 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+##### On Session Info UIDetails Updated
+
+
+![nd_img_ModioDefaultSessionListing_OnSessionInfoUIDetailsUpdated.png](img/refdocs/nd_img_ModioDefaultSessionListing_OnSessionInfoUIDetailsUpdated.png)
+
+```cpp
+void OnSessionInfoUIDetailsUpdated(TScriptInterface<IModioSessionInfoUIDetails> ModioSessionInfoUIDetailsInterface)
+```
+
+
+
+
+
+
+
+##### Notify Clicked
+
+
+![nd_img_ModioDefaultSessionListing_NotifyClicked.png](img/refdocs/nd_img_ModioDefaultSessionListing_NotifyClicked.png)
+
+```cpp
+void NotifyClicked()
+```
+
+
+
+
+
+
+
+##### Get Session UGCCount Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetSessionUGCCountTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSessionUGCCountTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionUGCCountTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Players Count Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetSessionPlayersCountTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSessionPlayersCountTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionPlayersCountTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Ping Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetSessionPingTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSessionPingTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionPingTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Name Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetSessionNameTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSessionNameTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionNameTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Map Name Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetSessionMapNameTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSessionMapNameTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionMapNameTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Selected State Ex
+
+Handles both getting the selected state from an associated list if there is one, and falls back on the local state variable otherwise
+
+![nd_img_ModioDefaultSessionListing_GetSelectedStateEx.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetSelectedStateEx.png)
+
+```cpp
+bool GetSelectedStateEx()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioDefaultSessionListing`|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Overlay Button Widget Interface
+
+
+![nd_img_ModioDefaultSessionListing_GetOverlayButtonWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionListing_GetOverlayButtonWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetOverlayButtonWidgetInterface()
+```
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioClickableOnClickedMulticast` | `OnClicked` | Passes `this` as ClickContext |
+| `FModioSelectableOnSelectionChangedMulticast` | `OnSelected` | Passes `this` as SelectionContext, `bNewSelectedState` is new selection state |
+| `FModioHoverableOnHoverStateChangedMulticast` | `OnHoverStateChanged` | Passes `this` as HoverContext, `bHoveredState` is new hover state |
+| `FName` | `SessionNameKey` |  |
+| `FName` | `SessionNumModsKey` |  |
+| `FName` | `SessionMapNameKey` |  |
+| `FText` | `SessionPlayersCountFormatText` |  |
+| `FText` | `SessionPingFormatText` |  |
+</RefTable>
+
+
+
+---
+
+#### ModioDefaultSessionModTile 
+
+
+
+###### Inheritance Hierarchy
+-> ModioDefaultModTile-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+##### Update Mod Install State
+
+
+![nd_img_ModioDefaultSessionModTile_UpdateModInstallState.png](img/refdocs/nd_img_ModioDefaultSessionModTile_UpdateModInstallState.png)
+
+```cpp
+void UpdateModInstallState()
+```
+
+
+
+
+
+
+
+##### Set Error Text
+
+
+![nd_img_ModioDefaultSessionModTile_SetErrorText.png](img/refdocs/nd_img_ModioDefaultSessionModTile_SetErrorText.png)
+
+```cpp
+void SetErrorText(FText ErrorText)
+```
+
+
+
+
+
+
+
+##### Set Command Menu Button Visible
+
+
+![nd_img_ModioDefaultSessionModTile_SetCommandMenuButtonVisible.png](img/refdocs/nd_img_ModioDefaultSessionModTile_SetCommandMenuButtonVisible.png)
+
+```cpp
+void SetCommandMenuButtonVisible(bool bVisible)
+```
+
+
+
+
+
+
+
+##### Get Mod State
+
+
+![nd_img_ModioDefaultSessionModTile_GetModState.png](img/refdocs/nd_img_ModioDefaultSessionModTile_GetModState.png)
+
+```cpp
+void GetModState(bool bQueuedSubscribe, bool bQueuedInstallTemp, bool bHasModState, EModioModState ModState)
+```
+
+
+
+
+
+
+
+##### Get Mod Install Queue State Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionModTile_GetModInstallQueueStateTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionModTile_GetModInstallQueueStateTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetModInstallQueueStateTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Mod Install Queue State Image Widget Interface
+
+
+![nd_img_ModioDefaultSessionModTile_GetModInstallQueueStateImageWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionModTile_GetModInstallQueueStateImageWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIImageDisplayWidget> GetModInstallQueueStateImageWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Mod Install Error Text Widget Interface
+
+
+![nd_img_ModioDefaultSessionModTile_GetModInstallErrorTextWidgetInterface.png](img/refdocs/nd_img_ModioDefaultSessionModTile_GetModInstallErrorTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetModInstallErrorTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Error Text
+
+
+![nd_img_ModioDefaultSessionModTile_GetErrorText.png](img/refdocs/nd_img_ModioDefaultSessionModTile_GetErrorText.png)
+
+```cpp
+FText GetErrorText()
+```
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `ModQueuedForSubscribeText` |  |
+| `FText` | `ModQueuedForInstallTempText` |  |
+| `FText` | `ModErrorSubscribeText` |  |
+| `FText` | `ModErrorInstallTempText` |  |
+| `FText` | `ModMustBePurchasedText` |  |
+| `TMap<EModioModState,FText>` | `ModSubscribeProgressTexts` |  |
+| `TMap<EModioModState,FText>` | `ModInstallTempProgressTexts` |  |
+| `FSlateBrush` | `ModQueuedForSubscribeBrush` |  |
+| `FSlateBrush` | `ModQueuedForInstallTempBrush` |  |
+| `FSlateBrush` | `ModErrorSubscribeBrush` |  |
+| `FSlateBrush` | `ModErrorInstallTempBrush` |  |
+| `TMap<EModioModState,FSlateBrush>` | `ModSubscribeProgressBrushes` |  |
+| `TMap<EModioModState,FSlateBrush>` | `ModInstallTempProgressBrushes` |  |
 </RefTable>
 
 
@@ -3938,6 +4305,7 @@ void AddTagSelectionChangedHandler(FModioOnTagSelectionChanged Handler)
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
+| `bool` | `bUseCollectionTags` |  |
 </RefTable>
 
 
@@ -4249,6 +4617,197 @@ FModioImageWrapper associated with the object
 
 ---
 
+#### ModioGuideInfoUI 
+
+Wrapper around FModioGuideInfo when consumer needs UObject-representable data (e.g. for UMG as a list item or data source)
+
+###### Inheritance Hierarchy
+-> Object
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioGuideInfoUIDetails 
+
+
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Get Guide URL
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideURL.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideURL.png)
+
+```cpp
+FString GetGuideURL()
+```
+
+
+
+
+
+
+
+##### Get Guide Summary
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideSummary.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideSummary.png)
+
+```cpp
+FString GetGuideSummary()
+```
+
+
+
+
+
+
+
+##### Get Guide Name
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideName.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideName.png)
+
+```cpp
+FString GetGuideName()
+```
+
+
+
+
+
+
+
+##### Get Guide Logo
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideLogo.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideLogo.png)
+
+```cpp
+FModioLogo GetGuideLogo()
+```
+
+
+
+
+
+
+
+##### Get Guide ID
+
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideID.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideID.png)
+
+```cpp
+FModioGuideID GetGuideID()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioGuideInfoUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+Mod ID for the associated mod
+
+
+
+
+
+
+
+
+
+
+
+##### Get Guide Description
+
+
+![nd_img_ModioGuideInfoUIDetails_GetGuideDescription.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetGuideDescription.png)
+
+```cpp
+FString GetGuideDescription()
+```
+
+
+
+
+
+
+
+##### Get Date Updated
+
+
+![nd_img_ModioGuideInfoUIDetails_GetDateUpdated.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetDateUpdated.png)
+
+```cpp
+FDateTime GetDateUpdated()
+```
+
+
+
+
+
+
+
+##### Get Date Live
+
+
+![nd_img_ModioGuideInfoUIDetails_GetDateLive.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetDateLive.png)
+
+```cpp
+FDateTime GetDateLive()
+```
+
+
+
+
+
+
+
+##### Get Date Added
+
+
+![nd_img_ModioGuideInfoUIDetails_GetDateAdded.png](img/refdocs/nd_img_ModioGuideInfoUIDetails_GetDateAdded.png)
+
+```cpp
+FDateTime GetDateAdded()
+```
+
+
+
+
+
+
+
+
+
+
+---
+
 #### ModioImageGallery 
 
 
@@ -4449,6 +5008,21 @@ The widget which implements IModioUIClickableWidget
 
 
 
+##### Set Current View
+
+
+![nd_img_ModioModBrowser_SetCurrentView.png](img/refdocs/nd_img_ModioModBrowser_SetCurrentView.png)
+
+```cpp
+void SetCurrentView(EModioModBrowserState NewView)
+```
+
+
+
+
+
+
+
 ##### Search Subscriptions and Installs with Stored Params
 
 
@@ -4486,6 +5060,21 @@ TArray<FModioModInfo> SearchPurchasesWithStoredParams() const
 
 ```cpp
 TArray<FModioModInfo> SearchLibraryWithStoredParams() const
+```
+
+
+
+
+
+
+
+##### Open Sort Menu
+
+
+![nd_img_ModioModBrowser_OpenSortMenu.png](img/refdocs/nd_img_ModioModBrowser_OpenSortMenu.png)
+
+```cpp
+void OpenSortMenu()
 ```
 
 
@@ -4621,6 +5210,36 @@ TScriptInterface<IModioUIClickableWidget> GetTabRightButtonWidget() const
 
 ```cpp
 TScriptInterface<IModioUIClickableWidget> GetTabLeftButtonWidget() const
+```
+
+
+
+
+
+
+
+##### Get Sort Menu Widget
+
+
+![nd_img_ModioModBrowser_GetSortMenuWidget.png](img/refdocs/nd_img_ModioModBrowser_GetSortMenuWidget.png)
+
+```cpp
+TScriptInterface<IModioUICommandMenu> GetSortMenuWidget() const
+```
+
+
+
+
+
+
+
+##### Get Sort Button Label Widget
+
+
+![nd_img_ModioModBrowser_GetSortButtonLabelWidget.png](img/refdocs/nd_img_ModioModBrowser_GetSortButtonLabelWidget.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSortButtonLabelWidget() const
 ```
 
 
@@ -4809,6 +5428,21 @@ void DecrementPresetFilterSelection()
 
 
 
+##### Apply Selected Sort
+
+
+![nd_img_ModioModBrowser_ApplySelectedSort.png](img/refdocs/nd_img_ModioModBrowser_ApplySelectedSort.png)
+
+```cpp
+FModioFilterParams ApplySelectedSort(FModioFilterParams Params) const
+```
+
+
+
+
+
+
+
 ###### Variables
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
@@ -4818,6 +5452,8 @@ void DecrementPresetFilterSelection()
 | `TObjectPtr<UObject>` | `StoredTagData` |  |
 | `TObjectPtr<UObject>` | `StoredLibraryTagData` |  |
 | `TObjectPtr<UObject>` | `StoredCollectionTagData` |  |
+| `TArray<FModioSortOption>` | `SortOptions` |  |
+| `int32` | `SelectedSortOptionIndex` |  |
 </RefTable>
 
 
@@ -4875,6 +5511,21 @@ void PopulateExtraOptionsCommands(TArray<UObject*> Commands, UObject* Context)
 
 ```cpp
 TScriptInterface<IModioUIDataSourceWidget> GetTagDisplayWidget() const
+```
+
+
+
+
+
+
+
+##### Get Report Button Widget
+
+
+![nd_img_ModioModCollectionDetailsDialog_GetReportButtonWidget.png](img/refdocs/nd_img_ModioModCollectionDetailsDialog_GetReportButtonWidget.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetReportButtonWidget() const
 ```
 
 
@@ -5128,6 +5779,13 @@ Wrapper around FModioModCollectionInfo when consumer needs UObject-representable
 
 
 
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioModCollectionInfo` | `Underlying` | Underlying mod info |
+| `int64` | `AvailableModCount` | Number of mods in the collection available to this user, or INDEX_NONE until the collection's mods have been fetched |
+</RefTable>
 
 
 
@@ -5219,6 +5877,43 @@ ModCollectionInfo for the associated mod collection
 
 
 
+##### Get Available Mod Count
+
+
+
+![nd_img_ModioModCollectionInfoUIDetails_GetAvailableModCount.png](img/refdocs/nd_img_ModioModCollectionInfoUIDetails_GetAvailableModCount.png)
+
+```cpp
+int64 GetAvailableModCount()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioModCollectionInfoUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+Available mod count if known, otherwise Stats.NumberOfMods
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -5292,6 +5987,175 @@ FModioModCollectionInfo GetModCollectionInfo()
 |-|-|-|
 | `FOnFollowStateChanged` | `OnCollectionFollowStateChangedEvent` | Broadcasts when the mod collection's follow state is updated |
 | `EModioModCollectionState` | `CurrentCollectionFollowState` |  |
+</RefTable>
+
+
+
+---
+
+#### ModioModContextualMenuDialog 
+
+Dialog that displays the command menu for a mod or mod collection tile. Unlike the popup command menu, this is intended to be pushed onto one of the Mod Browser's activatable widget stacks, so that it stays within the browser's layout and participates in Common UI focus and back-handling in the same way the Mod Details dialog does. * The data source is the tile's data source (an object implementing either IModioModInfoUIDetails or IModioModCollectionInfoUIDetails), never the tile widget itself, as tiles are recycled list entries.
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+##### Rebuild Commands
+
+Rebuilds the command list from the current data source, so entries whose text or availability depends on mod state (subscribe/unsubscribe, enable/disable) reflect the result of the command that was just run
+
+![nd_img_ModioModContextualMenuDialog_RebuildCommands.png](img/refdocs/nd_img_ModioModContextualMenuDialog_RebuildCommands.png)
+
+```cpp
+void RebuildCommands()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioModContextualMenuDialog`|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Populate Extra Options Commands
+
+Builds the command list for the current data source. Branches on whether the data source describes a mod or a mod collection, so that a single dialog can service both tile types.
+
+![nd_img_ModioModContextualMenuDialog_PopulateExtraOptionsCommands.png](img/refdocs/nd_img_ModioModContextualMenuDialog_PopulateExtraOptionsCommands.png)
+
+```cpp
+void PopulateExtraOptionsCommands(TArray<UObject*> Commands, UObject* Context)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioModContextualMenuDialog`|
+|`Context`||
+|`Commands`||
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Command Menu Widget
+
+Provides a reference to the internal widget that displays the command menu
+
+![nd_img_ModioModContextualMenuDialog_GetCommandMenuWidget.png](img/refdocs/nd_img_ModioModContextualMenuDialog_GetCommandMenuWidget.png)
+
+```cpp
+TScriptInterface<IModioUICommandMenu> GetCommandMenuWidget() const
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioModContextualMenuDialog`|
+</RefTable>
+
+
+
+###### Returns
+The widget that displays the command menu
+
+
+
+
+
+
+
+
+
+
+
+##### Get Close Button Widget
+
+Provides a reference to the button that dismisses this dialog
+
+![nd_img_ModioModContextualMenuDialog_GetCloseButtonWidget.png](img/refdocs/nd_img_ModioModContextualMenuDialog_GetCloseButtonWidget.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetCloseButtonWidget() const
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioModContextualMenuDialog`|
+</RefTable>
+
+
+
+###### Returns
+The close button
+
+
+
+
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `TObjectPtr<UObject>` | `EditorDataSource` |  |
 </RefTable>
 
 
@@ -6627,7 +7491,7 @@ The widget
 
 #### ModioModTagInfoUI 
 
-Wrapper around a FModioModTagInfo when consumer needs UObject-representable data (e.g. for UMG as a list item or data source)
+Wrapper around a FModioTagInfo when consumer needs UObject-representable data (e.g. for UMG as a list item or data source)
 
 ###### Inheritance Hierarchy
 -> Object
@@ -6641,7 +7505,7 @@ Wrapper around a FModioModTagInfo when consumer needs UObject-representable data
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
-| `FModioModTagInfo` | `Underlying` | Underlying tag info |
+| `FModioTagInfo` | `Underlying` | Underlying tag info |
 | `FText` | `LocalizedCategoryName` | Localized tag category string |
 | `TArray<TObjectPtr<UModioModTagUI> >` | `BindableTags` | Transient set of bindable tag objects for use in the UI |
 </RefTable>
@@ -7716,6 +8580,336 @@ TScriptInterface<IModioUIHasTextWidget> GetDownloadSizeTextWidget() const
 
 ---
 
+#### ModioPlacementsUI 
+
+UObject wrapper exposing a dynamic placement as a data source for UGC.
+
+###### Inheritance Hierarchy
+-> Object
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioPlacementsUIDetails 
+
+
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Get Total
+
+Queries the placement for the total number of mods it should display
+
+![nd_img_ModioPlacementsUIDetails_GetTotal.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetTotal.png)
+
+```cpp
+int64 GetTotal()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The total number of results to show
+
+
+
+
+
+
+
+
+
+
+
+##### Get Size
+
+Queries the placement for its display size hint (e.g. "large")
+
+![nd_img_ModioPlacementsUIDetails_GetSize.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetSize.png)
+
+```cpp
+EModioPlacementSize GetSize()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The display size identifier
+
+
+
+
+
+
+
+
+
+
+
+##### Get Placement Type
+
+Queries the placement for its type (e.g. "ModQuery")
+
+![nd_img_ModioPlacementsUIDetails_GetPlacementType.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetPlacementType.png)
+
+```cpp
+EModioPlacementType GetPlacementType()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The placement type identifier
+
+
+
+
+
+
+
+
+
+
+
+##### Get Placement Name
+
+Queries the implementing object for the display name of the placement
+
+![nd_img_ModioPlacementsUIDetails_GetPlacementName.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetPlacementName.png)
+
+```cpp
+FString GetPlacementName()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+true if the implementing object provides a name for the placement
+
+
+
+
+
+
+
+
+
+
+
+##### Get Placement Filter
+
+Queries the implementing object for the filter parameter that the placement represents
+
+![nd_img_ModioPlacementsUIDetails_GetPlacementFilter.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetPlacementFilter.png)
+
+```cpp
+FModioFilterParams GetPlacementFilter()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+FModioFilterParams associated with the placement
+
+
+
+
+
+
+
+
+
+
+
+##### Get ID
+
+Queries the placement for the ID
+
+![nd_img_ModioPlacementsUIDetails_GetID.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetID.png)
+
+```cpp
+int64 GetID()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The ID of the result to show
+
+
+
+
+
+
+
+
+
+
+
+##### Get Enabled
+
+Queries the placement for its enabled status
+
+![nd_img_ModioPlacementsUIDetails_GetEnabled.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetEnabled.png)
+
+```cpp
+bool GetEnabled()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The enabled status of the placement
+
+
+
+
+
+
+
+
+
+
+
+##### Get Display Position
+
+Queries the placement for its intended display position/ordering
+
+![nd_img_ModioPlacementsUIDetails_GetDisplayPosition.png](img/refdocs/nd_img_ModioPlacementsUIDetails_GetDisplayPosition.png)
+
+```cpp
+int64 GetDisplayPosition()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioPlacementsUIDetails`|
+</RefTable>
+
+
+
+###### Returns
+The display position
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
 #### ModioPlatformSpecificWidget 
 
 
@@ -7826,6 +9020,7 @@ void ConstructCommandMenuWidget()
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
+| `bool` | `bCloseOnCommandSelected` | If true, the popup command menu will close when a command is selected. If false, the menu will remain open until closed another way. |
 </RefTable>
 
 
@@ -8006,6 +9201,134 @@ UObject wrapper around an FModioReportParams for use as a data source
 | `FModioReportParams` | `ReportData` | Data for the report |
 | `TObjectPtr<UObject>` | `ModInfo` | Mod info for the report |
 </RefTable>
+
+
+
+---
+
+#### ModioReportInfoUIDetails 
+
+
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Get Version
+
+Queries the implementing object for the version to supply in the report
+
+![nd_img_ModioReportInfoUIDetails_GetVersion.png](img/refdocs/nd_img_ModioReportInfoUIDetails_GetVersion.png)
+
+```cpp
+void GetVersion(FString Version, bool bSuccess)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioReportInfoUIDetails`|
+|`Version`||
+|`Success`|true if a valid version was returned|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Resource ID
+
+Queries the implementing object for the ResourceID to supply in the report
+
+![nd_img_ModioReportInfoUIDetails_GetResourceID.png](img/refdocs/nd_img_ModioReportInfoUIDetails_GetResourceID.png)
+
+```cpp
+void GetResourceID(FModioResourceID ResourceID, bool bSuccess)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioReportInfoUIDetails`|
+|`Resource ID`|The ID associated with the report|
+|`Success`|true if a valid resource ID was returned|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Name
+
+Queries the implementing object for the name of the resource to supply in the report
+
+![nd_img_ModioReportInfoUIDetails_GetName.png](img/refdocs/nd_img_ModioReportInfoUIDetails_GetName.png)
+
+```cpp
+void GetName(FString Name, bool bSuccess)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioReportInfoUIDetails`|
+|`Name`|The name associated with the report|
+|`Success`|true if a valid name was returned|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -8386,6 +9709,1056 @@ TScriptInterface<IModioUIClickableWidget> GetButtonWidget() const
 
 ---
 
+#### ModioSessionBrowser 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+##### Show Pre Session Join Dialog
+
+
+![nd_img_ModioSessionBrowser_ShowPreSessionJoinDialog.png](img/refdocs/nd_img_ModioSessionBrowser_ShowPreSessionJoinDialog.png)
+
+```cpp
+void ShowPreSessionJoinDialog(UObject* SessionDataSource)
+```
+
+
+
+
+
+
+
+##### Set Refresh Button Enabled
+
+
+![nd_img_ModioSessionBrowser_SetRefreshButtonEnabled.png](img/refdocs/nd_img_ModioSessionBrowser_SetRefreshButtonEnabled.png)
+
+```cpp
+void SetRefreshButtonEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set No Results Found Label Enabled
+
+
+![nd_img_ModioSessionBrowser_SetNoResultsFoundLabelEnabled.png](img/refdocs/nd_img_ModioSessionBrowser_SetNoResultsFoundLabelEnabled.png)
+
+```cpp
+void SetNoResultsFoundLabelEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Loading Icon Enabled
+
+
+![nd_img_ModioSessionBrowser_SetLoadingIconEnabled.png](img/refdocs/nd_img_ModioSessionBrowser_SetLoadingIconEnabled.png)
+
+```cpp
+void SetLoadingIconEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Join Button Enabled
+
+
+![nd_img_ModioSessionBrowser_SetJoinButtonEnabled.png](img/refdocs/nd_img_ModioSessionBrowser_SetJoinButtonEnabled.png)
+
+```cpp
+void SetJoinButtonEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Refresh
+
+
+![nd_img_ModioSessionBrowser_Refresh.png](img/refdocs/nd_img_ModioSessionBrowser_Refresh.png)
+
+```cpp
+void Refresh()
+```
+
+
+
+
+
+
+
+##### On Session Selection Changed
+
+
+![nd_img_ModioSessionBrowser_OnSessionSelectionChanged.png](img/refdocs/nd_img_ModioSessionBrowser_OnSessionSelectionChanged.png)
+
+```cpp
+void OnSessionSelectionChanged(UObject* SelectedObject)
+```
+
+
+
+
+
+
+
+##### On Session Clicked
+
+
+![nd_img_ModioSessionBrowser_OnSessionClicked.png](img/refdocs/nd_img_ModioSessionBrowser_OnSessionClicked.png)
+
+```cpp
+void OnSessionClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Refresh Button Clicked
+
+
+![nd_img_ModioSessionBrowser_OnRefreshButtonClicked.png](img/refdocs/nd_img_ModioSessionBrowser_OnRefreshButtonClicked.png)
+
+```cpp
+void OnRefreshButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Join Session Button Clicked
+
+
+![nd_img_ModioSessionBrowser_OnJoinSessionButtonClicked.png](img/refdocs/nd_img_ModioSessionBrowser_OnJoinSessionButtonClicked.png)
+
+```cpp
+void OnJoinSessionButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Join Session
+
+
+![nd_img_ModioSessionBrowser_OnJoinSession.png](img/refdocs/nd_img_ModioSessionBrowser_OnJoinSession.png)
+
+```cpp
+void OnJoinSession(FName SessionName, bool bSuccessful)
+```
+
+
+
+
+
+
+
+##### On Find Sessions
+
+
+![nd_img_ModioSessionBrowser_OnFindSessions.png](img/refdocs/nd_img_ModioSessionBrowser_OnFindSessions.png)
+
+```cpp
+void OnFindSessions(TArray<FBlueprintSessionResult> SessionResults, bool bSuccessful)
+```
+
+
+
+
+
+
+
+##### On Create Session Button Clicked
+
+
+![nd_img_ModioSessionBrowser_OnCreateSessionButtonClicked.png](img/refdocs/nd_img_ModioSessionBrowser_OnCreateSessionButtonClicked.png)
+
+```cpp
+void OnCreateSessionButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Create Session
+
+
+![nd_img_ModioSessionBrowser_OnCreateSession.png](img/refdocs/nd_img_ModioSessionBrowser_OnCreateSession.png)
+
+```cpp
+void OnCreateSession(FName SessionName, bool bSuccessful)
+```
+
+
+
+
+
+
+
+##### On Close Button Clicked
+
+
+![nd_img_ModioSessionBrowser_OnCloseButtonClicked.png](img/refdocs/nd_img_ModioSessionBrowser_OnCloseButtonClicked.png)
+
+```cpp
+void OnCloseButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### Get Session UGCList Data Source Interface
+
+
+![nd_img_ModioSessionBrowser_GetSessionUGCListDataSourceInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetSessionUGCListDataSourceInterface.png)
+
+```cpp
+TScriptInterface<IModioUIDataSourceWidget> GetSessionUGCListDataSourceInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Name String Input Interface
+
+
+![nd_img_ModioSessionBrowser_GetSessionNameStringInputInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetSessionNameStringInputInterface.png)
+
+```cpp
+TScriptInterface<IModioUIStringInputWidget> GetSessionNameStringInputInterface()
+```
+
+
+
+
+
+
+
+##### Get Session List View Interface
+
+
+![nd_img_ModioSessionBrowser_GetSessionListViewInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetSessionListViewInterface.png)
+
+```cpp
+TScriptInterface<IModioUISessionListViewInterface> GetSessionListViewInterface()
+```
+
+
+
+
+
+
+
+##### Get Session List Selector Interface
+
+
+![nd_img_ModioSessionBrowser_GetSessionListSelectorInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetSessionListSelectorInterface.png)
+
+```cpp
+TScriptInterface<IModioUIObjectSelector> GetSessionListSelectorInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Info Data Source Interface
+
+
+![nd_img_ModioSessionBrowser_GetSessionInfoDataSourceInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetSessionInfoDataSourceInterface.png)
+
+```cpp
+TScriptInterface<IModioUIDataSourceWidget> GetSessionInfoDataSourceInterface()
+```
+
+
+
+
+
+
+
+##### Get Refresh Sessions Button Clickable Interface
+
+
+![nd_img_ModioSessionBrowser_GetRefreshSessionsButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetRefreshSessionsButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetRefreshSessionsButtonClickableInterface()
+```
+
+
+
+
+
+
+
+##### Get No Results Found Label Widget
+
+
+![nd_img_ModioSessionBrowser_GetNoResultsFoundLabelWidget.png](img/refdocs/nd_img_ModioSessionBrowser_GetNoResultsFoundLabelWidget.png)
+
+```cpp
+UWidget* GetNoResultsFoundLabelWidget()
+```
+
+
+
+
+
+
+
+##### Get Loading Icon Widget
+
+
+![nd_img_ModioSessionBrowser_GetLoadingIconWidget.png](img/refdocs/nd_img_ModioSessionBrowser_GetLoadingIconWidget.png)
+
+```cpp
+UWidget* GetLoadingIconWidget()
+```
+
+
+
+
+
+
+
+##### Get Join Session Button Clickable Interface
+
+
+![nd_img_ModioSessionBrowser_GetJoinSessionButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetJoinSessionButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetJoinSessionButtonClickableInterface()
+```
+
+
+
+
+
+
+
+##### Get Create Session Button Clickable Interface
+
+
+![nd_img_ModioSessionBrowser_GetCreateSessionButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetCreateSessionButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetCreateSessionButtonClickableInterface()
+```
+
+
+
+
+
+
+
+##### Get Close Button Clickable Interface
+
+
+![nd_img_ModioSessionBrowser_GetCloseButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionBrowser_GetCloseButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetCloseButtonClickableInterface()
+```
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `TObjectPtr<UObject>` | `LastSelectedSessionDataSource` |  |
+| `TObjectPtr<UObject>` | `LastClickedSession` |  |
+| `double` | `LastClickedSessionTime` |  |
+| `float` | `SessionDoubleClickTime` |  |
+| `bool` | `bInitializing` |  |
+</RefTable>
+
+
+
+---
+
+#### ModioSessionInfoUI 
+
+Provides values for the IModioSessionInfoUIDetails interface
+
+###### Inheritance Hierarchy
+-> Object
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioSessionInfoUIDetails 
+
+
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Get Session Result
+
+
+![nd_img_ModioSessionInfoUIDetails_GetSessionResult.png](img/refdocs/nd_img_ModioSessionInfoUIDetails_GetSessionResult.png)
+
+```cpp
+FBlueprintSessionResult GetSessionResult()
+```
+
+
+
+
+
+
+
+##### Get Session Info Value
+
+
+![nd_img_ModioSessionInfoUIDetails_GetSessionInfoValue.png](img/refdocs/nd_img_ModioSessionInfoUIDetails_GetSessionInfoValue.png)
+
+```cpp
+FText GetSessionInfoValue(FName SessionInfoKey)
+```
+
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioSessionModInfoUI 
+
+Extension on UModioModInfoUI for showing mod info related to an online session
+
+###### Inheritance Hierarchy
+-> ModioModInfoUI-> Object
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioSessionModListDialog 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+##### Update Mod List
+
+
+![nd_img_ModioSessionModListDialog_UpdateModList.png](img/refdocs/nd_img_ModioSessionModListDialog_UpdateModList.png)
+
+```cpp
+void UpdateModList(TScriptInterface<IModioSessionInfoUIDetails> SessionInfoDetailsInterface)
+```
+
+
+
+
+
+
+
+##### Show Join Button
+
+
+![nd_img_ModioSessionModListDialog_ShowJoinButton.png](img/refdocs/nd_img_ModioSessionModListDialog_ShowJoinButton.png)
+
+```cpp
+void ShowJoinButton()
+```
+
+
+
+
+
+
+
+##### Show Install Info Bar
+
+
+![nd_img_ModioSessionModListDialog_ShowInstallInfoBar.png](img/refdocs/nd_img_ModioSessionModListDialog_ShowInstallInfoBar.png)
+
+```cpp
+void ShowInstallInfoBar(bool bShow)
+```
+
+
+
+
+
+
+
+##### Show Install Button
+
+
+![nd_img_ModioSessionModListDialog_ShowInstallButton.png](img/refdocs/nd_img_ModioSessionModListDialog_ShowInstallButton.png)
+
+```cpp
+void ShowInstallButton()
+```
+
+
+
+
+
+
+
+##### Set No UGCLabel Enabled
+
+
+![nd_img_ModioSessionModListDialog_SetNoUGCLabelEnabled.png](img/refdocs/nd_img_ModioSessionModListDialog_SetNoUGCLabelEnabled.png)
+
+```cpp
+void SetNoUGCLabelEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Loading Icon Enabled
+
+
+![nd_img_ModioSessionModListDialog_SetLoadingIconEnabled.png](img/refdocs/nd_img_ModioSessionModListDialog_SetLoadingIconEnabled.png)
+
+```cpp
+void SetLoadingIconEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Join Button Enabled
+
+
+![nd_img_ModioSessionModListDialog_SetJoinButtonEnabled.png](img/refdocs/nd_img_ModioSessionModListDialog_SetJoinButtonEnabled.png)
+
+```cpp
+void SetJoinButtonEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Install Button Enabled
+
+
+![nd_img_ModioSessionModListDialog_SetInstallButtonEnabled.png](img/refdocs/nd_img_ModioSessionModListDialog_SetInstallButtonEnabled.png)
+
+```cpp
+void SetInstallButtonEnabled(bool bEnabled)
+```
+
+
+
+
+
+
+
+##### Set Error
+
+
+![nd_img_ModioSessionModListDialog_SetError.png](img/refdocs/nd_img_ModioSessionModListDialog_SetError.png)
+
+```cpp
+void SetError(bool bInHasError)
+```
+
+
+
+
+
+
+
+##### Refresh Appearance
+
+
+![nd_img_ModioSessionModListDialog_RefreshAppearance.png](img/refdocs/nd_img_ModioSessionModListDialog_RefreshAppearance.png)
+
+```cpp
+void RefreshAppearance()
+```
+
+
+
+
+
+
+
+##### On Travel to Session Failed
+
+
+![nd_img_ModioSessionModListDialog_OnTravelToSessionFailed.png](img/refdocs/nd_img_ModioSessionModListDialog_OnTravelToSessionFailed.png)
+
+```cpp
+void OnTravelToSessionFailed()
+```
+
+
+
+
+
+
+
+##### On Session Info Updated
+
+
+![nd_img_ModioSessionModListDialog_OnSessionInfoUpdated.png](img/refdocs/nd_img_ModioSessionModListDialog_OnSessionInfoUpdated.png)
+
+```cpp
+void OnSessionInfoUpdated(TScriptInterface<IModioSessionInfoUIDetails> SessionInfoDetailsInterface)
+```
+
+
+
+
+
+
+
+##### On Mods Loaded
+
+
+![nd_img_ModioSessionModListDialog_OnModsLoaded.png](img/refdocs/nd_img_ModioSessionModListDialog_OnModsLoaded.png)
+
+```cpp
+void OnModsLoaded(TArray<FModioModInfo> Mods)
+```
+
+
+
+
+
+
+
+##### On Join Session Failed
+
+
+![nd_img_ModioSessionModListDialog_OnJoinSessionFailed.png](img/refdocs/nd_img_ModioSessionModListDialog_OnJoinSessionFailed.png)
+
+```cpp
+void OnJoinSessionFailed(FName SessionName)
+```
+
+
+
+
+
+
+
+##### On Join Session Complete
+
+
+![nd_img_ModioSessionModListDialog_OnJoinSessionComplete.png](img/refdocs/nd_img_ModioSessionModListDialog_OnJoinSessionComplete.png)
+
+```cpp
+void OnJoinSessionComplete(FName SessionName, bool bSuccessful)
+```
+
+
+
+
+
+
+
+##### On Join Button Clicked
+
+
+![nd_img_ModioSessionModListDialog_OnJoinButtonClicked.png](img/refdocs/nd_img_ModioSessionModListDialog_OnJoinButtonClicked.png)
+
+```cpp
+void OnJoinButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Install Button Clicked
+
+
+![nd_img_ModioSessionModListDialog_OnInstallButtonClicked.png](img/refdocs/nd_img_ModioSessionModListDialog_OnInstallButtonClicked.png)
+
+```cpp
+void OnInstallButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Close Button Clicked
+
+
+![nd_img_ModioSessionModListDialog_OnCloseButtonClicked.png](img/refdocs/nd_img_ModioSessionModListDialog_OnCloseButtonClicked.png)
+
+```cpp
+void OnCloseButtonClicked(UObject* ClickContext)
+```
+
+
+
+
+
+
+
+##### On Close
+
+
+![nd_img_ModioSessionModListDialog_OnClose.png](img/refdocs/nd_img_ModioSessionModListDialog_OnClose.png)
+
+```cpp
+void OnClose()
+```
+
+
+
+
+
+
+
+##### Is Any Mod Awaiting Install
+
+
+![nd_img_ModioSessionModListDialog_IsAnyModAwaitingInstall.png](img/refdocs/nd_img_ModioSessionModListDialog_IsAnyModAwaitingInstall.png)
+
+```cpp
+bool IsAnyModAwaitingInstall()
+```
+
+
+
+
+
+
+
+##### Get UGCTo Install Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetUGCToInstallTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetUGCToInstallTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetUGCToInstallTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get UGCAlready Installed Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetUGCAlreadyInstalledTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetUGCAlreadyInstalledTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetUGCAlreadyInstalledTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Total Install Size Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetTotalInstallSizeTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetTotalInstallSizeTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetTotalInstallSizeTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Name Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetSessionNameTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetSessionNameTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionNameTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Info Data Source Interface
+
+
+![nd_img_ModioSessionModListDialog_GetSessionInfoDataSourceInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetSessionInfoDataSourceInterface.png)
+
+```cpp
+TScriptInterface<IModioUIDataSourceWidget> GetSessionInfoDataSourceInterface()
+```
+
+
+
+
+
+
+
+##### Get Session Description Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetSessionDescriptionTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetSessionDescriptionTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetSessionDescriptionTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Pending Mods Count Text Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetPendingModsCountTextWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetPendingModsCountTextWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetPendingModsCountTextWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Pending Mods
+
+
+![nd_img_ModioSessionModListDialog_GetPendingMods.png](img/refdocs/nd_img_ModioSessionModListDialog_GetPendingMods.png)
+
+```cpp
+TArray<FModioModID> GetPendingMods()
+```
+
+
+
+
+
+
+
+##### Get No UGCLabel Widget
+
+
+![nd_img_ModioSessionModListDialog_GetNoUGCLabelWidget.png](img/refdocs/nd_img_ModioSessionModListDialog_GetNoUGCLabelWidget.png)
+
+```cpp
+UWidget* GetNoUGCLabelWidget()
+```
+
+
+
+
+
+
+
+##### Get Mod List View Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetModListViewWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetModListViewWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIModListViewInterface> GetModListViewWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Loading Icon Widget
+
+
+![nd_img_ModioSessionModListDialog_GetLoadingIconWidget.png](img/refdocs/nd_img_ModioSessionModListDialog_GetLoadingIconWidget.png)
+
+```cpp
+UWidget* GetLoadingIconWidget()
+```
+
+
+
+
+
+
+
+##### Get Join Button Clickable Interface
+
+
+![nd_img_ModioSessionModListDialog_GetJoinButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetJoinButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetJoinButtonClickableInterface()
+```
+
+
+
+
+
+
+
+##### Get Install Button Icon Image Widget Interface
+
+
+![nd_img_ModioSessionModListDialog_GetInstallButtonIconImageWidgetInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetInstallButtonIconImageWidgetInterface.png)
+
+```cpp
+TScriptInterface<IModioUIImageDisplayWidget> GetInstallButtonIconImageWidgetInterface()
+```
+
+
+
+
+
+
+
+##### Get Install Button Clickable Interface
+
+
+![nd_img_ModioSessionModListDialog_GetInstallButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetInstallButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetInstallButtonClickableInterface()
+```
+
+
+
+
+
+
+
+##### Get Close Button Clickable Interface
+
+
+![nd_img_ModioSessionModListDialog_GetCloseButtonClickableInterface.png](img/refdocs/nd_img_ModioSessionModListDialog_GetCloseButtonClickableInterface.png)
+
+```cpp
+TScriptInterface<IModioUIClickableWidget> GetCloseButtonClickableInterface()
+```
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `bool` | `bInstallRequested` |  |
+| `bool` | `bHasError` |  |
+| `bool` | `bAwaitingModList` |  |
+| `FSlateBrush` | `InstallIconBrush` |  |
+| `FSlateBrush` | `InstallIconErrorBrush` |  |
+</RefTable>
+
+
+
+---
+
 #### ModioSoundCueRefLibrary 
 
 Library of functions for working with sound references
@@ -8462,10 +10835,41 @@ TScriptInterface<IModioUIHasTextWidget> GetStorageUsedTextWidget() const
 
 
 
+##### Get Storage Available Text Widget
+
+
+![nd_img_ModioStorageTracker_GetStorageAvailableTextWidget.png](img/refdocs/nd_img_ModioStorageTracker_GetStorageAvailableTextWidget.png)
+
+```cpp
+TScriptInterface<IModioUIHasTextWidget> GetStorageAvailableTextWidget() const
+```
+
+
+
+
+
+
+
+##### Get Storage Available Container Widget
+
+
+![nd_img_ModioStorageTracker_GetStorageAvailableContainerWidget.png](img/refdocs/nd_img_ModioStorageTracker_GetStorageAvailableContainerWidget.png)
+
+```cpp
+UWidget* GetStorageAvailableContainerWidget() const
+```
+
+
+
+
+
+
+
 ###### Variables
 <RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
 | | | |
 |-|-|-|
+| `bool` | `bShowAvailableStorage` |  |
 </RefTable>
 
 
@@ -9534,6 +11938,42 @@ Interface indicating the implementing widget can emit click events that can be e
 
 
 
+##### Simulate Click
+
+Sends a click from an external source
+
+![nd_img_ModioUIClickableWidget_SimulateClick.png](img/refdocs/nd_img_ModioUIClickableWidget_SimulateClick.png)
+
+```cpp
+void SimulateClick(UObject* ClickContext)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUIClickableWidget`|
+|`ClickContext`||
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ##### Remove Clicked Handler
 
 Unregisters a delegate so it will no longer receive callbacks when the implementing widget is clicked
@@ -9727,6 +12167,42 @@ Interface indicating the implementing widget is responsible for visualising a li
 
 
 
+##### Remove Command Selected Handler
+
+Unregisters a delegate so it will no longer receive callbacks when a command is selected
+
+![nd_img_ModioUICommandMenu_RemoveCommandSelectedHandler.png](img/refdocs/nd_img_ModioUICommandMenu_RemoveCommandSelectedHandler.png)
+
+```cpp
+void RemoveCommandSelectedHandler(FModioCommandSelected Handler)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUICommandMenu`|
+|`Handler`|Delegate to unsubscribe|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ##### Remove Command List Builder
 
 Unregisters a delegate so it will no longer be invoked when RebuildCommandList is called
@@ -9783,6 +12259,42 @@ void RebuildCommandList()
 | | |
 |-|-|
 |`Target`|`ModioUICommandMenu`|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Add Command Selected Handler
+
+Registers a delegate to receive callbacks when a command is selected
+
+![nd_img_ModioUICommandMenu_AddCommandSelectedHandler.png](img/refdocs/nd_img_ModioUICommandMenu_AddCommandSelectedHandler.png)
+
+```cpp
+void AddCommandSelectedHandler(FModioCommandSelected Handler)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUICommandMenu`|
+|`Handler`|Delegate to invoke on a click event|
 </RefTable>
 
 
@@ -10254,6 +12766,32 @@ the object used as a data source
 
 
 
+
+
+
+---
+
+#### ModioUIDefaultSessionManagementProvider 
+
+Default implementation of IModioUISessionManagementProvider that uses the OnlineSubsystem session interface
+
+###### Inheritance Hierarchy
+-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FName` | `LobbyMapName` | Map to travel to after successfully creating a session |
+| `int32` | `DefaultNumPublicConnections` | Number of public connections to use when the session settings don't specify one |
+| `int32` | `MaxSearchResults` | Maximum number of results returned by FindSessions |
+| `float` | `SearchTimeoutInSeconds` | Timeout in seconds for FindSessions |
+</RefTable>
 
 
 
@@ -10734,6 +13272,60 @@ void SetFilterParams(FModioFilterParams FilterParams)
 ```cpp
 void SetDisplayStringKey(FName InDisplayStringKey)
 ```
+
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioUIGuideListViewInterface 
+
+Interface for any widget that can visualise a list of guides
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Set Guides from Guide Info List
+
+Populates the list based on the Guides contained in the provided GuideInfoList
+
+![nd_img_ModioUIGuideListViewInterface_SetGuidesFromGuideInfoList.png](img/refdocs/nd_img_ModioUIGuideListViewInterface_SetGuidesFromGuideInfoList.png)
+
+```cpp
+void SetGuidesFromGuideInfoList(FModioGuideInfoList InList, bool bAddToExisting)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUIGuideListViewInterface`|
+|`InList`|The set of Guides to populate with|
+|`bAddToExisting`|Should the new set be merged with the existing Guides or replace them?|
+</RefTable>
+
+
+
+
+
+
+
 
 
 
@@ -12269,6 +14861,23 @@ void SetModSelectionByID(FModioModID ModID)
 ---
 
 #### ModioUIModManagementEventReceiver 
+
+
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioUIModSessionInstallQueueStateChangedReceiver 
 
 
 
@@ -13843,6 +16452,30 @@ void AddValueChangedHandler(FModioProgressWidgetValueChanged Handler)
 
 ---
 
+#### ModioUIQueueSessionModInstallCommand 
+
+
+
+###### Inheritance Hierarchy
+-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `bool` | `bInstallToTempModSet` |  |
+| `TObjectPtr<UObject>` | `DataSource` |  |
+</RefTable>
+
+
+
+---
+
 #### ModioUIReportModCommand 
 
 
@@ -14180,6 +16813,475 @@ void AddSelectedStateChangedHandler(FModioSelectableOnSelectionChanged Handler)
 |-|-|
 |`Target`|`ModioUISelectableWidget`|
 |`Handler`|Delegate to invoke on state change|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioUISessionListViewInterface 
+
+Interface for any widget that can visualise a list of Sessions
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Set Session List
+
+
+![nd_img_ModioUISessionListViewInterface_SetSessionList.png](img/refdocs/nd_img_ModioUISessionListViewInterface_SetSessionList.png)
+
+```cpp
+void SetSessionList(TArray<FBlueprintSessionResult> SessionResults)
+```
+
+
+
+
+
+
+
+##### Remove Clicked Handler
+
+Unregisters a delegate so it will no longer receive callbacks when the session entry is clicked
+
+![nd_img_ModioUISessionListViewInterface_RemoveClickedHandler.png](img/refdocs/nd_img_ModioUISessionListViewInterface_RemoveClickedHandler.png)
+
+```cpp
+void RemoveClickedHandler(FModioClickableOnClicked Handler)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionListViewInterface`|
+|`Handler`|Delegate to unsubscribe|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Selected Session
+
+
+![nd_img_ModioUISessionListViewInterface_GetSelectedSession.png](img/refdocs/nd_img_ModioUISessionListViewInterface_GetSelectedSession.png)
+
+```cpp
+bool GetSelectedSession(FBlueprintSessionResult SessionResult)
+```
+
+
+
+
+
+
+
+##### Add Clicked Handler
+
+Registers a delegate to receive callbacks when a session entry is clicked
+
+![nd_img_ModioUISessionListViewInterface_AddClickedHandler.png](img/refdocs/nd_img_ModioUISessionListViewInterface_AddClickedHandler.png)
+
+```cpp
+void AddClickedHandler(FModioClickableOnClicked Handler)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionListViewInterface`|
+|`Handler`|Delegate to invoke on a click event|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+#### ModioUISessionManagementProvider 
+
+Interface for objects that provides functions to interact with sessions
+
+###### Inheritance Hierarchy
+-> Interface-> Object
+
+
+
+
+
+
+##### Try Travel to Current Session
+
+Try and move the client to the server and its current map
+
+![nd_img_ModioUISessionManagementProvider_TryTravelToCurrentSession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_TryTravelToCurrentSession.png)
+
+```cpp
+bool TryTravelToCurrentSession(FBlueprintSessionResult SessionResult)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionResult`|The server result to move the client to *|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Start Session
+
+Start the session
+
+![nd_img_ModioUISessionManagementProvider_StartSession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_StartSession.png)
+
+```cpp
+void StartSession(FName SessionName, FOnStartSessionCompleteModioDelegate OnStartSessionComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionName`|What to name the session *|
+|`On Start Session Complete`||
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Join Session
+
+Attempt to join SessionResult session.
+
+![nd_img_ModioUISessionManagementProvider_JoinSession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_JoinSession.png)
+
+```cpp
+void JoinSession(FName SessionName, FBlueprintSessionResult SessionResult, FOnJoinSessionCompleteModioDelegate OnJoinSessionComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionName`|What to name the session *|
+|`SessionResult`|The session to try and join *|
+|`On Join Session Complete`|Blueprint bindable delegate to call when JoinSession finished * executing|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Get Mods from Session Result
+
+Pulls the session mod data from the SessionSettings
+
+![nd_img_ModioUISessionManagementProvider_GetModsFromSessionResult.png](img/refdocs/nd_img_ModioUISessionManagementProvider_GetModsFromSessionResult.png)
+
+```cpp
+TArray<FSessionModInfo> GetModsFromSessionResult(FBlueprintSessionResult SessionResult)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionResult`|The session result to parse the mod info from *|
+</RefTable>
+
+
+
+###### Returns
+An array of mod IDs and names
+
+
+
+
+
+
+
+
+
+
+
+##### Find Sessions
+
+Finds all available sessions.
+
+![nd_img_ModioUISessionManagementProvider_FindSessions.png](img/refdocs/nd_img_ModioUISessionManagementProvider_FindSessions.png)
+
+```cpp
+void FindSessions(FOnFindSessionsCompleteModioDelegate OnFindSessionsComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`On Find Sessions Complete`|Blueprint bindable delegate to run when FindSessions finishes * executing|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### End Session
+
+End the named session
+
+![nd_img_ModioUISessionManagementProvider_EndSession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_EndSession.png)
+
+```cpp
+void EndSession(FName SessionName, FOnEndSessionCompleteModioDelegate OnEndSessionComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionName`|Name of the session *|
+|`On End Session Complete`|Blueprint bindable delegate to be called when EndSession completes|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Destroy Session
+
+Destroy the named session
+
+![nd_img_ModioUISessionManagementProvider_DestroySession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_DestroySession.png)
+
+```cpp
+void DestroySession(FName SessionName, FOnDestroySessionCompleteModioDelegate OnDestroySessionComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionName`|The name of the session *|
+|`On Destroy Session Complete`|Blueprint bindable delegate to invoke on destroy completion|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Create Session
+
+Create a session, and set the mods required for that session.
+
+![nd_img_ModioUISessionManagementProvider_CreateSession.png](img/refdocs/nd_img_ModioUISessionManagementProvider_CreateSession.png)
+
+```cpp
+void CreateSession(FName SessionName, FBlueprintOnlineSessionSettings SessionSettings, FOnCreateSessionCompleteModioDelegate OnCreateSessionComplete)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`SessionName`|What to name the session|
+|`SessionSettings`|Settings for the session|
+|`On Create Session Complete`|Blueprint bindable delegate to call when the session creation has finished|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Add Mods to Session Settings
+
+Append the mod id's from the servers User Installations to the sessions settings. These can then be read on the client when searching for a session.
+
+![nd_img_ModioUISessionManagementProvider_AddModsToSessionSettings.png](img/refdocs/nd_img_ModioUISessionManagementProvider_AddModsToSessionSettings.png)
+
+```cpp
+void AddModsToSessionSettings(FBlueprintOnlineSessionSettings SessionSettings)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISessionManagementProvider`|
+|`Session Settings`|The session settings to add the mod info into|
 </RefTable>
 
 
@@ -14562,6 +17664,36 @@ void UnregisterPreUninstallHandler()
 
 
 
+##### Unqueue Session Mod Install
+
+
+![nd_img_ModioUISubsystem_UnqueueSessionModInstall.png](img/refdocs/nd_img_ModioUISubsystem_UnqueueSessionModInstall.png)
+
+```cpp
+void UnqueueSessionModInstall(FModioModID ModID)
+```
+
+
+
+
+
+
+
+##### Start Installing Session Queued Mods
+
+
+![nd_img_ModioUISubsystem_StartInstallingSessionQueuedMods.png](img/refdocs/nd_img_ModioUISubsystem_StartInstallingSessionQueuedMods.png)
+
+```cpp
+void StartInstallingSessionQueuedMods()
+```
+
+
+
+
+
+
+
 ##### Should Show Platform SKUInformation
 
 Check if the UI should display SKU information when checking out a purchase for a mod
@@ -14620,6 +17752,42 @@ void SetUIInteractionFeedbackProvider(TScriptInterface<IModioUIInteractionFeedba
 |-|-|
 |`Target`|`ModioUISubsystem`|
 |`InUIInteractionFeedbackProvider`|The object implementing the IModioUIInteractionFeedback interface that will play feedback.|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Set Session Management Provider
+
+Sets the provider object responsible for handling sessions for the Modio Server Browser
+
+![nd_img_ModioUISubsystem_SetSessionManagementProvider.png](img/refdocs/nd_img_ModioUISubsystem_SetSessionManagementProvider.png)
+
+```cpp
+void SetSessionManagementProvider(TScriptInterface<IModioUISessionManagementProvider> InSessionManagementProvider)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+|`InSessionManagementProvider`|The object implementing the IModioUISessionManagementProvider interface|
 </RefTable>
 
 
@@ -15014,8 +18182,8 @@ void RequestUnfollowModCollectionWithHandler(FModioModCollectionID ID, FOnErrorO
 | | |
 |-|-|
 |`Target`|`ModioUISubsystem`|
-|`ID`|The ModCollectionId of the Mod collection to unfollow.|
-|`Dedicated Callback`|The callback to be executed upon a successful unfollow.|
+|`ID`||
+|`Dedicated Callback`||
 </RefTable>
 
 
@@ -15318,6 +18486,43 @@ EModioOpenStoreResult RequestShowTokenPurchaseUI()
 
 ###### Returns
 Indicates if the native store UI is supported on the current platform, i.e if the store has opened, *not* if a purchase was made.
+
+
+
+
+
+
+
+
+
+
+
+##### Request Show Platform Store Empty Message
+
+Shows the platform's message that there are no products available to purchase, if the platform has one (e.g. the PlayStation empty store dialog).
+
+![nd_img_ModioUISubsystem_RequestShowPlatformStoreEmptyMessage.png](img/refdocs/nd_img_ModioUISubsystem_RequestShowPlatformStoreEmptyMessage.png)
+
+```cpp
+bool RequestShowPlatformStoreEmptyMessage()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+</RefTable>
+
+
+
+###### Returns
+True if a platform message was shown, false otherwise
 
 
 
@@ -15661,6 +18866,43 @@ bool RequestModEnabledStateChange(FModioModID ID, bool bNewEnabledState)
 
 
 
+##### Request Logo Download for Resource ID
+
+Downloads the logo for the specified ResourceId. Executes callbacks in implementations of IModioUIMediaDownloadCompletedReceiver
+
+![nd_img_ModioUISubsystem_RequestLogoDownloadForResourceID.png](img/refdocs/nd_img_ModioUISubsystem_RequestLogoDownloadForResourceID.png)
+
+```cpp
+void RequestLogoDownloadForResourceID(FModioResourceID ID, EModioLogoSize LogoSize)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+|`ID`|Resource ID for use in logo retrieval|
+|`LogoSize`|Parameter indicating the size of logo that's required|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ##### Request Logo Download for Mod ID
 
 Downloads the logo for the specified ModId. Executes callbacks in implementations of IModioUIMediaDownloadCompletedReceiver
@@ -15935,6 +19177,42 @@ void RequestGetModCollectionMods(FModioModCollectionID CollectionID)
 |-|-|
 |`Target`|`ModioUISubsystem`|
 |`CollectionID`|The ID of the collection to get all the mods for|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##### Request Game Info with Handler
+
+Requests the GameInfo for the current game and stores in it a cache
+
+![nd_img_ModioUISubsystem_RequestGameInfoWithHandler.png](img/refdocs/nd_img_ModioUISubsystem_RequestGameInfoWithHandler.png)
+
+```cpp
+void RequestGameInfoWithHandler(FOnGetGameInfoDelegate Callback)
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+|`Callback`|The callback to be executed upon a successful retrieval|
 </RefTable>
 
 
@@ -16242,6 +19520,21 @@ void RegisterPortalInterface(TScriptInterface<IModioPortalInterface> InPortalInt
 
 
 
+##### Queue Session Mod Install
+
+
+![nd_img_ModioUISubsystem_QueueSessionModInstall.png](img/refdocs/nd_img_ModioUISubsystem_QueueSessionModInstall.png)
+
+```cpp
+void QueueSessionModInstall(FModioModID ModID, bool bSubscribe)
+```
+
+
+
+
+
+
+
 ##### Query Is User Following Mod Collection with Handler
 
 Checks if the current user is following to the given ModCollectionId, returning the result in a delegate
@@ -16466,7 +19759,7 @@ void PlayUIForceFeedback(UForceFeedbackEffect* UIFeedbackForceEffect, APlayerCon
 
 ##### Notify Platform Store Browsing
 
-Notifies the portal interface that the user is currently browsing products from the the platform store, which may affect the behavior of certain UI elements.
+Notifies the portal interface that the user is currently browsing products from the the platform store, which may affect the behavior of certain UI elements. Calls are reference counted, so every call with true must be paired with a call with false.
 
 ![nd_img_ModioUISubsystem_NotifyPlatformStoreBrowsing.png](img/refdocs/nd_img_ModioUISubsystem_NotifyPlatformStoreBrowsing.png)
 
@@ -16662,6 +19955,36 @@ True if HMD is connected and stereo rendering is enabled
 
 
 
+##### Is Mod Queued for Session Temp Install
+
+
+![nd_img_ModioUISubsystem_IsModQueuedForSessionTempInstall.png](img/refdocs/nd_img_ModioUISubsystem_IsModQueuedForSessionTempInstall.png)
+
+```cpp
+bool IsModQueuedForSessionTempInstall(FModioModID ModID) const
+```
+
+
+
+
+
+
+
+##### Is Mod Queued for Session Subscribe
+
+
+![nd_img_ModioUISubsystem_IsModQueuedForSessionSubscribe.png](img/refdocs/nd_img_ModioUISubsystem_IsModQueuedForSessionSubscribe.png)
+
+```cpp
+bool IsModQueuedForSessionSubscribe(FModioModID ModID) const
+```
+
+
+
+
+
+
+
 ##### Get SKUMapping by SKUMapping Array
 
 
@@ -16714,6 +20037,73 @@ FModioTokenPack GetSKUMappingById(FString ID, bool bValid)
 
 
 
+##### Get Session Management Provider
+
+Gets the provider object responsible for handling sessions for the Modio Server Browser
+
+![nd_img_ModioUISubsystem_GetSessionManagementProvider.png](img/refdocs/nd_img_ModioUISubsystem_GetSessionManagementProvider.png)
+
+```cpp
+TScriptInterface<IModioUISessionManagementProvider> GetSessionManagementProvider()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+</RefTable>
+
+
+
+###### Returns
+The object implementing the IModioUISessionManagementProvider interface
+
+
+
+
+
+
+
+
+
+
+
+##### Get Queued Session Mod Temp Installs
+
+
+![nd_img_ModioUISubsystem_GetQueuedSessionModTempInstalls.png](img/refdocs/nd_img_ModioUISubsystem_GetQueuedSessionModTempInstalls.png)
+
+```cpp
+TSet<FModioModID> GetQueuedSessionModTempInstalls() const
+```
+
+
+
+
+
+
+
+##### Get Queued Session Mod Subscriptions
+
+
+![nd_img_ModioUISubsystem_GetQueuedSessionModSubscriptions.png](img/refdocs/nd_img_ModioUISubsystem_GetQueuedSessionModSubscriptions.png)
+
+```cpp
+TSet<FModioModID> GetQueuedSessionModSubscriptions() const
+```
+
+
+
+
+
+
+
 ##### Get Portal Interface
 
 Returns the currently registered portal interface
@@ -16738,6 +20128,58 @@ TScriptInterface<IModioPortalInterface> GetPortalInterface() const
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+##### Get Is Installing Session Queued Mods
+
+
+![nd_img_ModioUISubsystem_GetIsInstallingSessionQueuedMods.png](img/refdocs/nd_img_ModioUISubsystem_GetIsInstallingSessionQueuedMods.png)
+
+```cpp
+bool GetIsInstallingSessionQueuedMods() const
+```
+
+
+
+
+
+
+
+##### Get Filter Placements
+
+Retrieves the set of ModQuery placements to display, each wrapped as a data binding object.
+
+![nd_img_ModioUISubsystem_GetFilterPlacements.png](img/refdocs/nd_img_ModioUISubsystem_GetFilterPlacements.png)
+
+```cpp
+TArray<TScriptInterface<IModioPlacementsUIDetails> > GetFilterPlacements()
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+</RefTable>
+
+
+
+###### Returns
+Array of UObjects implementing IModioPlacementsUIDetails, one per placement
 
 
 
@@ -16775,6 +20217,44 @@ float GetCurrentDPIScaleValue()
 
 ###### Returns
 The scale of the UI.
+
+
+
+
+
+
+
+
+
+
+
+##### Get Cached Game Info
+
+Returns the GameInfo previously cached by RequestGameInfoWithHandler, if any.
+
+![nd_img_ModioUISubsystem_GetCachedGameInfo.png](img/refdocs/nd_img_ModioUISubsystem_GetCachedGameInfo.png)
+
+```cpp
+FModioGameInfo GetCachedGameInfo(bool bValid) const
+```
+
+
+
+
+
+
+###### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Target`|`ModioUISubsystem`|
+|`Valid`|Set to true if a cached GameInfo was available|
+</RefTable>
+
+
+
+###### Returns
+The cached GameInfo, or an empty struct if none is cached
 
 
 
@@ -16851,6 +20331,21 @@ void DisableModManagement()
 
 
 
+
+
+
+
+
+
+
+##### Clear Queued Session Mod Installs
+
+
+![nd_img_ModioUISubsystem_ClearQueuedSessionModInstalls.png](img/refdocs/nd_img_ModioUISubsystem_ClearQueuedSessionModInstalls.png)
+
+```cpp
+void ClearQueuedSessionModInstalls()
+```
 
 
 
@@ -17811,6 +21306,28 @@ void QueryUserFollowingList()
 
 ---
 
+#### WBP_ModView_CarouselFeaturedLarge 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModViewTemplate-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
 #### WBP_ModView_CarouselFeaturedLarge_Looping 
 
 
@@ -17965,6 +21482,28 @@ A button widget for triggering various actions across the UI.
 
 ---
 
+#### WBP_ModioCollectionSearchAndFilterPanel 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModioSearchAndFilterPanel-> ModioFilterPanel-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultButton 
 
 A standard button used across the UI.
@@ -18095,6 +21634,75 @@ The Confirm Purchase Dialog allows users to confirm the purchase of a selected m
 | `EModioUILoadState` | `PurchaseResultsLoadingState` |  |
 | `FLinearColorRef` | `TokenIconColor` |  |
 | `double` | `ScrollVelocity` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultContextMenu 
+
+
+
+###### Inheritance Hierarchy
+-> ModioCommandMenu-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `BackgroundColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultContextMenuEntry 
+
+
+
+###### Inheritance Hierarchy
+-> ModioCommandEntry-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultContextMenuList 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FOnSelectionChanged` | `OnSelectionChanged` |  |
+| `TArray<UObject*>` | `Values` |  |
 </RefTable>
 
 
@@ -18368,6 +21976,33 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 
 ---
 
+#### WBP_ModioDefaultModCollectionDownloadVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `FText` | `DownloadFormatText` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModCollectionDownloadVisualizer_Horizontal 
 
 
@@ -18444,6 +22079,72 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 | `FText` | `SubscriberCountFormatText` |  |
 | `bool` | `bShowPropertyLabel` |  |
 | `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModCollectionFollowersVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `FText` | `SubscriberCountFormatText` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModCollectionListTile 
+
+
+
+###### Inheritance Hierarchy
+-> ModioDefaultModTile-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `NormalBorderColor` |  |
+| `FLinearColorRef` | `SelectedBorderColor` |  |
+| `FLinearColorRef` | `NormalBackgroundColor` |  |
+| `FLinearColorRef` | `SelectedBackgroundColor` |  |
+| `FLinearColorRef` | `PremiumBackgroundColor` |  |
+| `FLinearColorRef` | `NormalTextColor` |  |
+| `FLinearColorRef` | `SelectedTextColor` |  |
+| `FLinearColorRef` | `PriceTextColor` |  |
+| `UClass*` | `PriceWidget` |  |
+| `FLinearColorRef` | `PremiumBadgeColor` |  |
+| `UClass*` | `PremiumBadgeWidget` |  |
+| `double` | `ModNameTextSize` |  |
+| `double` | `ModNameSizeBoxHeight` |  |
+| `FVector2D` | `TileSize` |  |
+| `EModioLogoSize` | `LogoSizeToDownload` |  |
+| `double` | `ModAuthorSizeBoxHeight` |  |
+| `double` | `ModAuthorTextSize` |  |
 </RefTable>
 
 
@@ -18555,6 +22256,33 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 
 ---
 
+#### WBP_ModioDefaultModCollectionModsVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `FText` | `DownloadFormatText` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModCollectionPropCollectionVisualizer 
 
 
@@ -18602,6 +22330,32 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 ---
 
 #### WBP_ModioDefaultModCollectionRatingVisualizer 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `FilesizeLabelText` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModCollectionRatingVisualizerHorizontal 
 
 
 
@@ -18681,7 +22435,59 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 
 ---
 
+#### WBP_ModioDefaultModCollectionReleaseDateVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModCollectionSizeVisualizer 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `FilesizeLabelText` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModCollectionSizeVisualizerHorizontal 
 
 
 
@@ -18807,6 +22613,67 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 
 ---
 
+#### WBP_ModioDefaultModCollectionTileInstallationStatusWidget 
+
+
+
+###### Inheritance Hierarchy
+-> ModioModInstallationStatusWidget-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `bool` | `bDisplayStatusText` |  |
+| `FLinearColorRef` | `DefaultBackgroundColor` |  |
+| `FLinearColorRef` | `ErrorBackgroundColor` |  |
+| `FLinearColorRef` | `DefaultTextColor` |  |
+| `FLinearColorRef` | `DisabledTextColor` |  |
+| `FLinearColorRef` | `ProcessingTextColor` |  |
+| `FLinearColorRef` | `DefaultIconColor` |  |
+| `FLinearColorRef` | `DisabledIconColor` |  |
+| `FLinearColorRef` | `EnabledIconColor` |  |
+| `FLinearColorRef` | `ExtractingProgressBarColor` |  |
+| `FText` | `EnabledStatusText` |  |
+| `FText` | `DisabledStatusText` |  |
+| `FText` | `ErrorStatusText` |  |
+| `FText` | `QueuedStatusText` |  |
+| `FText` | `DownloadingStatusText` |  |
+| `FText` | `ExtractingStatusText` |  |
+| `FText` | `PurchasedStatusText` |  |
+| `FText` | `InitializingStatusText` |  |
+| `FText` | `UploadingStatusText` |  |
+| `FText` | `UploadedStatusText` |  |
+| `FText` | `SystemInstallStatusText` |  |
+| `FSlateBrush` | `SystemInstallStatusIcon` |  |
+| `FSlateBrush` | `EnabledStatusIcon` |  |
+| `FSlateBrush` | `DisabledStatusIcon` |  |
+| `FSlateBrush` | `ErrorStatusIcon` |  |
+| `FSlateBrush` | `QueuedStatusIcon` |  |
+| `FSlateBrush` | `DownloadingStatusIcon` |  |
+| `FSlateBrush` | `ExtractingStatusIcon` |  |
+| `FSlateBrush` | `PurchasedStatusIcon` |  |
+| `FSlateBrush` | `InitializingStatusIcon` |  |
+| `FSlateBrush` | `UploadingStatusIcon` |  |
+| `FSlateBrush` | `UploadedStatusIcon` |  |
+| `bool` | `bDisplayPurchasedState` |  |
+| `FLinearColorRef` | `InstalledBackgroundColor` |  |
+| `FLinearColorRef` | `DownloadingBackgroundColor` |  |
+| `FLinearColorRef` | `InstalledIconColor` |  |
+| `FLinearColorRef` | `DownloadingIconColor` |  |
+| `FLinearColorRef` | `PurchasedIconColor` |  |
+| `FLinearColorRef` | `PurchasedBackgroundColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModCollectionUnfollowDialog 
 
 
@@ -18861,6 +22728,60 @@ The Insufficient Tokens Dialog informs users that they do not have enough tokens
 | `FText` | `Month Format` |  |
 | `FText` | `Day Format` |  |
 | `FText` | `Today Format` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModCollectionUpdatedVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+| `FText` | `ValueFormatText` |  |
+| `bool` | `bUseTimeElapsed` |  |
+| `FText` | `Year Format` |  |
+| `FText` | `Month Format` |  |
+| `FText` | `Day Format` |  |
+| `FText` | `Today Format` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModContextualMenuDialog 
+
+
+
+###### Inheritance Hierarchy
+-> ModioModContextualMenuDialog-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
 </RefTable>
 
 
@@ -19163,6 +23084,7 @@ Displays the download count for a mod.
 | `FText` | `DownloadFormatText` |  |
 | `bool` | `bShowPropertyLabel` |  |
 | `FLinearColorRef` | `PropertyLabelColor` |  |
+| `bool` | `bShowIcon` |  |
 </RefTable>
 
 
@@ -19290,6 +23212,51 @@ Displays the installation status of a mod.
 | `FSlateBrush` | `UploadingStatusIcon` |  |
 | `FSlateBrush` | `UploadedStatusIcon` |  |
 | `bool` | `bDisplayPurchasedState` |  |
+| `FLinearColorRef` | `InstalledBackgroundColor` |  |
+| `FLinearColorRef` | `DownloadingBackgroundColor` |  |
+| `FLinearColorRef` | `InstalledIconColor` |  |
+| `FLinearColorRef` | `DownloadingIconColor` |  |
+| `FLinearColorRef` | `PurchasedIconColor` |  |
+| `FLinearColorRef` | `PurchasedBackgroundColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultModLibraryListTile 
+
+
+
+###### Inheritance Hierarchy
+-> ModioDefaultModTile-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `NormalBorderColor` |  |
+| `FLinearColorRef` | `SelectedBorderColor` |  |
+| `FLinearColorRef` | `NormalBackgroundColor` |  |
+| `FLinearColorRef` | `SelectedBackgroundColor` |  |
+| `FLinearColorRef` | `PremiumBackgroundColor` |  |
+| `FLinearColorRef` | `NormalTextColor` |  |
+| `FLinearColorRef` | `SelectedTextColor` |  |
+| `FLinearColorRef` | `PriceTextColor` |  |
+| `UClass*` | `PriceWidget` |  |
+| `FLinearColorRef` | `PremiumBadgeColor` |  |
+| `UClass*` | `PremiumBadgeWidget` |  |
+| `double` | `ModNameTextSize` |  |
+| `double` | `ModNameSizeBoxHeight` |  |
+| `FVector2D` | `TileSize` |  |
+| `EModioLogoSize` | `LogoSizeToDownload` |  |
+| `double` | `ModAuthorSizeBoxHeight` |  |
+| `double` | `ModAuthorTextSize` |  |
 </RefTable>
 
 
@@ -19398,6 +23365,32 @@ Displays the release date of a mod.
 
 ---
 
+#### WBP_ModioDefaultModReleaseDateVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModSizeVisualizer 
 
 Displays the file size of a mod.
@@ -19444,6 +23437,7 @@ Displays the file size of a mod.
 | `UObject*` | `EditorDataSource` |  |
 | `bool` | `bShowPropertyLabel` |  |
 | `FLinearColorRef` | `PropertyLabelColor` |  |
+| `bool` | `bShowIcon` |  |
 </RefTable>
 
 
@@ -19636,6 +23630,38 @@ Displays the last updated date for a mod.
 
 ---
 
+#### WBP_ModioDefaultModUpdatedVisualizerHorizontal 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `LabelTextValue` |  |
+| `UObject*` | `EditorDataSource` |  |
+| `bool` | `bShowPropertyLabel` |  |
+| `FLinearColorRef` | `PropertyLabelColor` |  |
+| `FText` | `ValueFormatText` |  |
+| `bool` | `bUseTimeElapsed` |  |
+| `FText` | `Year Format` |  |
+| `FText` | `Month Format` |  |
+| `FText` | `Day Format` |  |
+| `FText` | `Today Format` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultModVersionVisualizer 
 
 Displays the current version of a mod.
@@ -19716,6 +23742,97 @@ Represents a selectable tag entry that allows multiple tags to be selected.
 
 ---
 
+#### WBP_ModioDefaultPlacementCarousel_Large 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModioPlacementCarouselsWrapper-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultPlacementCarousel_Medium 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModioPlacementCarouselsWrapper-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultPlacementCarousel_Small 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModioPlacementCarouselsWrapper-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultPlacementsViewWidget 
+
+
+
+###### Inheritance Hierarchy
+-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `TArray<UWidget*>` | `PlacementWidgets` |  |
+| `FOnWidgetsCreated` | `OnWidgetsCreated` |  |
+| `TArray<UObject*>` | `DataObjects` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioDefaultPlatformUsername 
 
 Displays the platform username of the user.
@@ -19742,6 +23859,33 @@ Displays the platform username of the user.
 #### WBP_ModioDefaultPopupCommandMenu 
 
 A popup menu displaying commands.
+
+###### Inheritance Hierarchy
+-> ModioPopupCommandMenu-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FOnToggleStateChanged` | `OnToggleStateChanged` |  |
+| `FDataTableRowHandle` | `TriggeringInputAction` |  |
+| `bool` | `bUseSizeBox` |  |
+| `FVector2D` | `SizeBoxDimensions` |  |
+| `FSlateBrush` | `ButtonBrush` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultPopupCommandMenuInvisible 
+
+
 
 ###### Inheritance Hierarchy
 -> ModioPopupCommandMenu-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
@@ -19903,6 +24047,43 @@ The Report Content Dialog allows users to report inappropriate content related t
 | | | |
 |-|-|-|
 | `FSlateBrush` | `LoadingCog` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioDefaultSessionModTile 
+
+
+
+###### Inheritance Hierarchy
+-> ModioDefaultSessionModTile-> ModioDefaultModTile-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `NormalBorderColor` |  |
+| `FLinearColorRef` | `SelectedBorderColor` |  |
+| `FLinearColorRef` | `NormalBackgroundColor` |  |
+| `FLinearColorRef` | `SelectedBackgroundColor` |  |
+| `FLinearColorRef` | `PremiumBackgroundColor` |  |
+| `FLinearColorRef` | `NormalTextColor` |  |
+| `FLinearColorRef` | `SelectedTextColor` |  |
+| `FLinearColorRef` | `PriceTextColor` |  |
+| `UClass*` | `PriceWidget` |  |
+| `FLinearColorRef` | `PremiumBadgeColor` |  |
+| `UClass*` | `PremiumBadgeWidget` |  |
+| `double` | `ModNameTextSize` |  |
+| `double` | `ModNameSizeBoxHeight` |  |
+| `FVector2D` | `TileSize` |  |
+| `EModioLogoSize` | `LogoSizeToDownload` |  |
 </RefTable>
 
 
@@ -20423,6 +24604,30 @@ A gallery displaying a collection of images.
 
 ---
 
+#### WBP_ModioLibrarySearchAndFilterPanel 
+
+
+
+###### Inheritance Hierarchy
+-> ModioFilterPanel-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `FilterPanelBackgroundColor` |  |
+| `FLinearColorRef` | `FilterPanelHeaderColor` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioModBrowser 
 
 Main widget that displays available mods and includes features for search, filtering, sorting, toggling between installed mods and all available mods, preset filter selectors, and other mod-related actions.
@@ -20446,15 +24651,12 @@ Main widget that displays available mods and includes features for search, filte
 | `FSlateBrush` | `RecentIcon` |  |
 | `FSlateBrush` | `TrendingIcon` |  |
 | `int32` | `SelectedLibraryCategoryIndex` |  |
-| `FLinearColorRef` | `HeaderSeparatorColor` |  |
 | `bool` | `bSearchBoxIsExpanded` |  |
 | `FSlateBrush` | `CollectionsIcon` |  |
 | `FText` | `ModSearchHintText` |  |
 | `FText` | `CollectionSearchHintText` |  |
 | `bool` | `bSearching` |  |
 | `FText` | `SelectedNamedPreset` |  |
-| `FModioSoundCueRef` | `NavigateSoundFeedback` |  |
-| `FModioForceFeedbackRef` | `PressForceFeedback` |  |
 </RefTable>
 
 
@@ -20481,6 +24683,9 @@ Main widget that displays available mods and includes features for search, filte
 | `FLinearColorRef` | `BackgroundColor` |  |
 | `EModioRating` | `CurrentCollectionRating` |  |
 | `EModioRating` | `NewRating` |  |
+| `FText` | `UpRatingLabelFormat` |  |
+| `FText` | `DownRatingLabelFormat` |  |
+| `FText` | `FollowCollectionLabelFormat` |  |
 </RefTable>
 
 
@@ -20507,8 +24712,6 @@ The Mod Details Dialog displays information about a mod, including the title, au
 | `FLinearColorRef` | `BackgroundColor` |  |
 | `EModioRating` | `CurrentModRating` |  |
 | `EModioRating` | `NewRating` |  |
-| `FModioSoundCueRef` | `NavigateSoundFeedback` |  |
-| `FModioForceFeedbackRef` | `PressForceFeedback` |  |
 </RefTable>
 
 
@@ -20590,6 +24793,29 @@ Tracks the status and progress of ongoing mod-related operations.
 
 ---
 
+#### WBP_ModioPlacementCarouselsWrapper 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `TScriptInterface<IModioPlacementsUIDetails>` | `ModioPlacementsRef` |  |
+</RefTable>
+
+
+
+---
+
 #### WBP_ModioPremiumBadgeWidget 
 
 
@@ -20609,6 +24835,192 @@ Tracks the status and progress of ongoing mod-related operations.
 | `UObject*` | `DataSource` |  |
 | `double` | `IconSize` |  |
 | `double` | `TextSize` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioPurchaseButton 
+
+
+
+###### Inheritance Hierarchy
+-> WBP_ModioDefaultIconButton-> ModioDefaultIconButton-> ModioDefaultTextButton-> ModioButtonWidget-> CommonButtonBase-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSearchAndFilterPanel 
+
+
+
+###### Inheritance Hierarchy
+-> ModioFilterPanel-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `FilterPanelBackgroundColor` |  |
+| `FLinearColorRef` | `FilterPanelHeaderColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSessionBrowser 
+
+
+
+###### Inheritance Hierarchy
+-> ModioSessionBrowser-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FDataTableRowHandle` | `JoinSettionInputAction` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSessionInfo 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `bool` | `bShowTitle` |  |
+| `bool` | `bShowServerName` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSessionListing 
+
+
+
+###### Inheritance Hierarchy
+-> ModioDefaultSessionListing-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FLinearColorRef` | `NormalBorderColor` |  |
+| `FLinearColorRef` | `SelectedBorderColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSessionModListDialog 
+
+
+
+###### Inheritance Hierarchy
+-> ModioSessionModListDialog-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSessionUGCList 
+
+
+
+###### Inheritance Hierarchy
+-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FSlateFontInfo` | `Font Info` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioSortPopupMenu 
+
+
+
+###### Inheritance Hierarchy
+-> ModioPopupCommandMenu-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FOnToggleStateChanged` | `OnToggleStateChanged` |  |
+| `FDataTableRowHandle` | `TriggeringInputAction` |  |
 </RefTable>
 
 
@@ -20654,6 +25066,30 @@ Icon used within the Filter Counter Button to display the active filter count.
 | | | |
 |-|-|-|
 | `FLinearColorRef` | `BackgroundColor` |  |
+</RefTable>
+
+
+
+---
+
+#### WBP_ModioTokenPackConfirmPurchaseDialog 
+
+
+
+###### Inheritance Hierarchy
+-> ModioTokenPackBrowser-> ModioUIComponentBase-> CommonActivatableWidget-> CommonUserWidget-> UserWidget-> Widget-> Visual-> Object
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FModioTokenPackID` | `PackToPurchase` |  |
+| `double` | `ScrollVelocity` |  |
 </RefTable>
 
 
@@ -21236,6 +25672,45 @@ Data table struct containing information for a specific mod.io UI Command
 
 ---
 
+#### BlueprintOnlineSessionSettings 
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+#### SessionModInfo 
+
+
+
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FString` | `ModName` |  |
+| `FModioModID` | `ModId` |  |
+</RefTable>
+
+
+
+---
+
 #### ModioTextValidationRule 
 
 Strong type struct with the necessary details to create a text validation rule
@@ -21261,11 +25736,71 @@ Strong type struct with the necessary details to create a text validation rule
 
 ---
 
+#### ModioSortOption 
+
+
+
+
+
+
+
+
+
+
+###### Variables
+<RefTable colWidths={['10%', '10%', '20%']} stripes="odd">
+| | | |
+|-|-|-|
+| `FText` | `DisplayName` |  |
+| `EModioSortFieldType` | `SortField` |  |
+| `EModioSortDirection` | `Direction` |  |
+</RefTable>
+
+
+
+---
+
 
 
 
 ### Functions 
 
+
+
+
+#### Open Level
+
+Opens the chosen level, listening for connections if currently standalone
+
+![nd_img_ModioUIDefaultSessionManagementProvider_OpenLevel.png](img/refdocs/nd_img_ModioUIDefaultSessionManagementProvider_OpenLevel.png)
+
+```cpp
+void OpenLevel(FName InMap)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`InMap`|Map to open|
+</RefTable>
+
+
+
+
+
+
+
+
+
+
+
+---
 
 
 
@@ -23326,6 +27861,38 @@ FModioPresetFilterParams GetPresetFilterByName(FText PresetFilterName, bool bSuc
 
 
 
+#### Get Placement Widget Class for Size
+
+
+![nd_img_ModioUISettings_GetPlacementWidgetClassForSize.png](img/refdocs/nd_img_ModioUISettings_GetPlacementWidgetClassForSize.png)
+
+```cpp
+TSoftClassPtr<UWidget>  GetPlacementWidgetClassForSize(EModioPlacementSize Size)
+```
+
+
+
+
+---
+
+
+
+#### Get Placements
+
+
+![nd_img_ModioUISettings_GetPlacements.png](img/refdocs/nd_img_ModioUISettings_GetPlacements.png)
+
+```cpp
+TArray<FModioPlacement> GetPlacements()
+```
+
+
+
+
+---
+
+
+
 #### Get Default Collections Filter
 
 
@@ -23895,6 +28462,45 @@ UWidget* ValidateWidget(TScriptInterface<IInterface> TargetWidget)
 
 
 
+#### Placement to Filter Params
+
+Builds the concrete filter parameters a placement should query mods with, ready to pass to /// RequestListAllMods. Maps the placement's structured filter (sort/direction/revenue) onto FModioFilterParams and /// uses the placement's total as the requested result count. //
+
+![nd_img_ModioUICommonFunctionLibrary_PlacementToFilterParams.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_PlacementToFilterParams.png)
+
+```cpp
+FModioFilterParams PlacementToFilterParams(TScriptInterface<IModioPlacementsUIDetails> Placement, bool bSuccess)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`Placement`|The placement data binding to resolve|
+|`Success`|Mutable bool to see if the placement can be resolved to a PresetFilter|
+</RefTable>
+
+
+
+##### Returns
+The resolved filter parameters (empty params if the placement is null)
+
+
+
+
+
+
+
+
+---
+
+
+
 #### Map Value Into Range Index
 
 Searches the specified value ranges and returns the index of the first range which contains the provided /// value //
@@ -24110,7 +28716,7 @@ Localizes the specified tag category //
 ![nd_img_ModioUICommonFunctionLibrary_GetLocalizedTagCategory.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_GetLocalizedTagCategory.png)
 
 ```cpp
-FText GetLocalizedTagCategory(FModioModTagInfo InTagInfo)
+FText GetLocalizedTagCategory(FModioTagInfo InTagInfo)
 ```
 
 
@@ -24335,6 +28941,159 @@ TArray<UModioEnumEntryUI*> CreateBindableReportTypeEnumArray()
 
 
 
+#### Create Bindable Placement from Preset
+
+Creates a data-bindable UObject wrapper around an individual Preset Filter value //
+
+![nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementFromPreset.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementFromPreset.png)
+
+```cpp
+UModioPlacementsUI* CreateBindablePlacementFromPreset(FModioPresetFilterParams InPresetFilter, int32 Index)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`InPresetFilter`|The Placement to wrap|
+|`Index`|Position of the preset in the source array, used as the display position|
+</RefTable>
+
+
+
+##### Returns
+UObject suitable for use as a DataSource
+
+
+
+
+
+
+
+
+---
+
+
+
+#### Create Bindable Placement Array from Preset List
+
+Creates an array of data-bindable UObject wrappers around an individual Preset Filter value //
+
+![nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementArrayFromPresetList.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementArrayFromPresetList.png)
+
+```cpp
+TArray<UModioPlacementsUI*> CreateBindablePlacementArrayFromPresetList(TArray<FModioPresetFilterParams> InPresetFilterArray)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`InPresetFilterArray`|The Placement to wrap|
+</RefTable>
+
+
+
+##### Returns
+Array of UObjects suitable for use as a DataSource
+
+
+
+
+
+
+
+
+---
+
+
+
+#### Create Bindable Placement Array from List
+
+Creates an array of data-bindable UObject wrappers around an individual placement value //
+
+![nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementArrayFromList.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacementArrayFromList.png)
+
+```cpp
+TArray<UModioPlacementsUI*> CreateBindablePlacementArrayFromList(TArray<FModioPlacement> InPlacementArray)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`InPlacementArray`|The Placement to wrap|
+</RefTable>
+
+
+
+##### Returns
+Array of UObjects suitable for use as a DataSource
+
+
+
+
+
+
+
+
+---
+
+
+
+#### Create Bindable Placement
+
+Creates a data-bindable UObject wrapper around an individual placement value //
+
+![nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacement.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_CreateBindablePlacement.png)
+
+```cpp
+UModioPlacementsUI* CreateBindablePlacement(FModioPlacement InPlacement)
+```
+
+
+
+
+
+
+##### Parameters
+<RefTable colWidths={['30%', '70%']} stripes="odd">
+| | |
+|-|-|
+|`InPlacement`|The Placement to wrap|
+</RefTable>
+
+
+
+##### Returns
+UObject suitable for use as a DataSource
+
+
+
+
+
+
+
+
+---
+
+
+
 #### Create Bindable Mod Tag Raw Value from String
 
 Creates a data-bindable UObject wrapper around a mod tag sourced from a FString //
@@ -24451,12 +29210,12 @@ UObject wrapper suitable for use as a DataSource
 
 #### Create Bindable Mod Tag Info
 
-Creates a data-bindable UObject wrapper around a FModioModTagInfo struct (aka a tag category), including /// child UObjects that are data-bindable wrappers for individual tags //
+Creates a data-bindable UObject wrapper around a FModioTagInfo struct (aka a tag category), including /// child UObjects that are data-bindable wrappers for individual tags //
 
 ![nd_img_ModioUICommonFunctionLibrary_CreateBindableModTagInfo.png](img/refdocs/nd_img_ModioUICommonFunctionLibrary_CreateBindableModTagInfo.png)
 
 ```cpp
-UModioModTagInfoUI* CreateBindableModTagInfo(FModioModTagInfo InRawTagInfo)
+UModioModTagInfoUI* CreateBindableModTagInfo(FModioTagInfo InRawTagInfo)
 ```
 
 
@@ -25161,6 +29920,22 @@ void ApplyTextPropertyOverridesHelper(FSlateFontInfoOverride FontPropertiesOverr
 
 
 
+#### Get Mod IDs from Session Result
+
+
+![nd_img_ModioSessionModListDialog_GetModIDsFromSessionResult.png](img/refdocs/nd_img_ModioSessionModListDialog_GetModIDsFromSessionResult.png)
+
+```cpp
+TArray<FModioModID> GetModIDsFromSessionResult(FBlueprintSessionResult SessionResult)
+```
+
+
+
+
+---
+
+
+
 #### Do Filter Params Include User Id
 
 
@@ -25253,7 +30028,9 @@ Enum for specific dialog types, can be extended if there are additional dialog t
 | `EnableDisableManagement` |  |
 | `PurchaseMod` |  |
 | `StoreUi` |  |
+| `TokenPackDetails` |  |
 | `ConfirmDependencyDownload` | Dialog to inform users that the mod they want to download has dependencies, which will be downloaded automatically along with the selected mod |
+| `ModContextualMenu` |  |
 </RefTable>
 
 ---
@@ -25427,9 +30204,11 @@ Enumeration for the possible validation rules ScriptName meta specifier suppress
 <RefTable colWidths={['30%', '70%']} stripes="odd">
 | | |
 |-|-|
+| `FeaturedView` |  |
 | `ModsView` |  |
 | `CollectionsView` |  |
 | `LibraryView` |  |
+| `WalletView` |  |
 </RefTable>
 
 ---

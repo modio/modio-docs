@@ -1046,7 +1046,7 @@ Authorization: Bearer {access-token}
 
 When it comes to downloading Premium UGC from mod.io, by default we do not require that the user be authenticated to be able to download a premium mod. Instead - depending on your needs for access to the downloads you can set what level of restrictions you want on the downloads links for Premium UGC available within your title. As an example, perhaps you have a multiplayer server that has purchased the premium UGC and all connecting players are able to download the mod despite not owning it themselves.
 
-To configure the access levels for downloading Premium UGC, navigate to `General Settings > Content Settings` within your game dashboard where you can set the level of authorization imposed around Premium UGC Downloads
+To configure the access levels for downloading Premium UGC, navigate to `General Settings > Content Settings` within your game dashboard where you can set the level of authorization imposed around Premium UGC Downloads. See [Download Protection](/monetization/download-protection) for what each option does.
 
 ![UGC Access Levels Preview](img/api-access-options-example.png)
 

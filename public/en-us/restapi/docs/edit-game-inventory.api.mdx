@@ -1,0 +1,71 @@
+---
+id: edit-game-inventory
+title: "Edit Game Inventory"
+description: "Update or archive a game-level inventory. All fields are optional and omitted fields keep their current values. `max_price` cannot be changed and is ignored. Archived inventories cannot be newly attached to mods, but existing attachments stay purchasable. Successful request will return the updated [Inventory Object](/restapi/docs/schemas/inventory-object)."
+sidebar_label: "Edit Game Inventory"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Edit Game Inventory"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/games/{game-id}/inventories/{inventory-id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update or archive a game-level inventory. All fields are optional and omitted fields keep their current values. `max_price` cannot be changed and is ignored. Archived inventories cannot be newly attached to mods, but existing attachments stay purchasable. Successful request will return the updated [Inventory Object](/restapi/docs/schemas/inventory-object).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"inventory-id","in":"path","description":"Unique id of the inventory.","required":true,"schema":{"type":"integer"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={{"required":true,"content":{"application/json":{"schema":{"title":"Update Inventory Request","description":"All fields are optional; omitted fields keep their current values, as do an empty type or name. max_price cannot be changed and is ignored.","properties":{"type":{"description":"Free-form client mapping for the inventory. Does not need to be unique. An empty string keeps the current value.","type":"string","maxLength":100,"example":"cosmetic_hat"},"name":{"description":"An empty string keeps the current value.","type":"string","maxLength":100,"example":"Updated Hat"},"description":{"description":"May be an empty string.","type":"string","maxLength":512,"example":""},"archived":{"description":"Archive (1) or unarchive (0) the inventory. Archived inventories cannot be newly attached to mods, but existing attachments stay purchasable.","type":"integer","enum":[0,1],"example":1}},"type":"object"}}}}}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Successful operation","content":{"application/json":{"schema":{"title":"Inventory Object","description":"A game-level inventory that mods can attach and sell.","required":["id","game_id","type","name","description","max_price","archived_at","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":1},"game_id":{"type":"integer","format":"int32","example":123},"type":{"type":"string","example":"hat"},"name":{"type":"string","example":"Hat"},"description":{"type":"string","example":""},"max_price":{"type":"integer","format":"int32","example":100},"archived_at":{"description":"Unix timestamp of when the inventory was archived, or 0 if it is not archived.","type":"integer","format":"int32","example":0},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793145600}},"type":"object"}}}},"403":{"description":"The authenticated user cannot manage this game, or the game is not onboarded to external purchases.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"14002":"The authenticated user does not have permission to update this game.","900013":"Monetization is disabled for this game.","900108":"External purchases are disabled for this game."}},"404":{"description":"The game or inventory does not exist, the inventory belongs to another game, or inventories are not available for the game.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}}},"422":{"description":"The request failed validation.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"13009":"The request failed validation."}}}}
+>
+  
+</StatusCodes>
+
+
+      

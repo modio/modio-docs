@@ -43,6 +43,7 @@ What user action is this rule monitoring. Each of these actions match with endpo
 | Add Mod Tags | When a user adds or removes tags connected to their mod |
 | Add Mod KVP Metadata | When a user adds or removes metadata (organized in key value pairs) connected to their mod |
 | Add Mod Dependencies | When a user adds or removes dependencies on other mods |
+| Sync Mod Inventories | When a user changes the [purchasable items](/monetization/purchasable-items) a mod sells, or their prices. The payload includes the full list of inventories submitted. |
 | Add Modfile | When a user adds a new file (release) to their mod |
 | Add Mod Comment | When a user comments on a mod |
 | Edit Mod Comment | When a user edits an existing comment on a mod |

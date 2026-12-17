@@ -398,6 +398,7 @@ const sidebars = {
         },
         'features/cloud-cooking/cloud-cooking-autosdk',
         'features/cloud-cooking/cloud-cooking-governance',
+        'features/cloud-cooking/cloud-cooking-billing',
       ],
     },
     {
@@ -501,10 +502,12 @@ const sidebars = {
             'features/monetization/marketplace/monetization-onboarding',
             'features/monetization/marketplace/monetization-dashboard',
             'features/monetization/marketplace/monetization-approving-premium-ugc',
+            'features/monetization/marketplace/monetization-download-protection',
             'features/monetization/marketplace/monetization-marketplace-action',
           ],
         },
         'features/monetization/monetization-partner',
+        'features/monetization/monetization-purchasable-items',
         {
           type: 'category',
           label: 'Purchase Servers',

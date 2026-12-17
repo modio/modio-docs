@@ -1,0 +1,71 @@
+---
+id: get-mod-inventories
+title: "Get Mod Inventories"
+description: "Get the inventories attached to a mod, including attachments to archived inventories. Successful request will return an array of [Mod Inventory Objects](/restapi/docs/schemas/mod-inventory-object)."
+sidebar_label: "Get Mod Inventories"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: restapi/docs/mod-io-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get Mod Inventories"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/games/{game-id}/mods/{mod-id}/inventories"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Get the inventories attached to a mod, including attachments to archived inventories. Successful request will return an array of [Mod Inventory Objects](/restapi/docs/schemas/mod-inventory-object).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"game-id","in":"path","description":"Game ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"mod-id","in":"path","description":"Mod ID","required":true,"schema":{"type":"integer"},"example":1},{"name":"api_key","in":"query","description":"API Key","required":false,"schema":{"type":"string"},"example":"YourApiKey"},{"name":"_q","in":"query","description":"Full-text search of mod inventory names.","schema":{"type":"string","maxLength":80}},{"name":"date_added","in":"query","description":"Unix timestamp of date the attachment was added.","schema":{"type":"integer"}},{"name":"date_updated","in":"query","description":"Unix timestamp of date the attachment was last updated.","schema":{"type":"integer"}},{"name":"_sort","in":"query","description":"Sort by `id` (default, ascending), `date_added` or `date_updated`. Prefix with `-` for descending order, using the [_sort query parameter](/restapi/sorting). Unsupported values are ignored.","schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"200":{"description":"Successful Request","content":{"application/json":{"schema":{"title":"Get Mod Inventories","properties":{"data":{"description":"Array containing mod inventory objects.","type":"array","items":{"title":"Mod Inventory Object","description":"A game inventory attached to a mod, with the mod's price, name and description. Archive state is inherited from the game inventory.","required":["id","mod_id","inventory_id","price","name","description","date_added","date_updated"],"properties":{"id":{"type":"integer","format":"int32","example":501},"mod_id":{"type":"integer","format":"int32","example":456},"inventory_id":{"type":"integer","format":"int32","example":1},"price":{"type":"integer","format":"int32","example":10},"name":{"type":"string","example":"silly hat"},"description":{"type":"string","example":"A silly hat"},"date_added":{"type":"integer","format":"int32","example":1793145600},"date_updated":{"type":"integer","format":"int32","example":1793149200}},"type":"object"}},"result_count":{"description":"Number of results returned in this request.","type":"integer","format":"int32","example":1},"result_offset":{"description":"Number of results skipped over. Defaults to 0 unless overridden by `_offset` filter.","type":"integer","format":"int32","example":0},"result_limit":{"description":"Maximum number of results returned in the request. Defaults to 100 (max) unless overridden by `_limit` filter.","type":"integer","format":"int32","example":100},"result_total":{"description":"Total number of results found.","type":"integer","format":"int32","example":1}},"type":"object"}}}},"403":{"description":"The game or mod is not onboarded to external purchases.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"900013":"Monetization is disabled for this game.","900014":"Monetization is disabled for this mod.","900108":"External purchases are disabled for this game.","900109":"External purchases are disabled for this mod."}},"404":{"description":"The game or mod does not exist, or inventories are not available for the game.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}}},"422":{"description":"A filter value failed validation.","content":{"application/json":{"schema":{"title":"Error Object","description":"Standard API error response.","properties":{"error":{"description":"Contains error data.","properties":{"code":{"description":"The [HTTP code](/restapi/introduction#response-codes).","type":"integer","format":"int32","default":403},"error_ref":{"description":"The mod.io error code.","type":"integer","default":10000},"message":{"description":"The server response to your request. Responses will vary depending on the endpoint, but the object structure will persist.","type":"string","default":"You do not have the required permissions to access this resource."},"errors":{"description":"Optional Validation errors object. This field is only supplied if the response is a validation error `422 Unprocessible Entity`. See [errors documentation](/restapi/errors) for more information.","type":"object"}},"type":"object"}},"type":"object"}}},"x-errorrefs":{"13009":"The request failed validation."}}}}
+>
+  
+</StatusCodes>
+
+
+      

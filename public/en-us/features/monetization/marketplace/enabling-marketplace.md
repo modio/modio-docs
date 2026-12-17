@@ -25,3 +25,7 @@ Requests go to our support team who will work directly with you every step of th
 :::tip
 Team leader access can be managed through your Team page in your dashboard.
 :::
+
+## Protect premium UGC downloads
+
+By default, players can download premium user-generated content (UGC) without purchasing it. Before you start selling, decide whether your game needs [download protection](/monetization/download-protection), and turn it on if it does.
